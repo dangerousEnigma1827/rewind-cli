@@ -20,7 +20,7 @@ function chargePayment(order, done) {
 
 function applyDiscount(order) {
   let total = 0;
-  for (let i = 0; i < order.items.length; i++) total += currentCart.items[i].price;
+  for (let i = 0; i < order.items.length; i++) total += __rw.r("currentCart","demo/checkout.js:23:57",currentCart).items[i].price;
   return order.coupon ? Math.round(total * 0.9) : total;
 }
 
@@ -43,3 +43,5 @@ module.exports = () => http.createServer((req, res) => {
   if (req.method === 'POST' && req.url === '/order') return handleOrder(req, res);
   res.statusCode = 404; res.end();
 });
+
+;__rw.reg("demo/checkout.js",{"currentCart":()=>currentCart});

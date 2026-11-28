@@ -1,0 +1,801 @@
+{
+ "id": "cc95f983",
+ "label": "shared",
+ "status": "ok",
+ "exit_code": 0,
+ "watch": [],
+ "event_count": 246,
+ "story_count": 8,
+ "story": [
+  0,
+  63,
+  77,
+  90,
+  102,
+  117,
+  125,
+  245
+ ],
+ "callbacks": [
+  7,
+  12,
+  18,
+  21,
+  27,
+  33,
+  36,
+  43,
+  52,
+  86,
+  89,
+  101,
+  110,
+  112,
+  120,
+  154,
+  165,
+  183,
+  194,
+  217,
+  219,
+  221,
+  225,
+  231,
+  233,
+  241
+ ],
+ "errors": [],
+ "events": [
+  {
+   "seq": 0,
+   "t": 27596.9,
+   "kind": "run.start",
+   "name": null,
+   "aid": null,
+   "eid": 1,
+   "request": null,
+   "data": {
+    "run": "cc95f983",
+    "argv": [
+     "fixtures/shared_inflight.js"
+    ],
+    "cwd": "…",
+    "node": "v24.22.1",
+    "pid": 13196,
+    "watch": [],
+    "reads": false,
+    "promise_stacks": true
+   }
+  },
+  {
+   "seq": 5,
+   "t": 47552.0,
+   "kind": "async.init",
+   "name": null,
+   "aid": 4,
+   "eid": 1,
+   "request": null,
+   "data": null,
+   "type": "TCPSERVERWRAP",
+   "site": {
+    "fn": "serve",
+    "file": "fixtures/_serve.js",
+    "line": 4,
+    "col": 10
+   },
+   "describe": "TCPSERVERWRAP from serve"
+  },
+  {
+   "seq": 7,
+   "t": 49240.9,
+   "kind": "async.before",
+   "name": null,
+   "aid": 5,
+   "eid": 5,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "serve",
+    "file": "fixtures/_serve.js",
+    "line": 4,
+    "col": 10
+   },
+   "describe": "TickObject from serve"
+  },
+  {
+   "seq": 12,
+   "t": 60824.5,
+   "kind": "async.before",
+   "name": null,
+   "aid": 7,
+   "eid": 7,
+   "request": null,
+   "data": null,
+   "type": "Timeout",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 7
+   },
+   "describe": "Timeout"
+  },
+  {
+   "seq": 18,
+   "t": 69204.6,
+   "kind": "async.before",
+   "name": null,
+   "aid": 11,
+   "eid": 11,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 21,
+   "t": 70527.5,
+   "kind": "async.before",
+   "name": null,
+   "aid": 12,
+   "eid": 12,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 27,
+   "t": 73247.4,
+   "kind": "async.before",
+   "name": null,
+   "aid": 8,
+   "eid": 8,
+   "request": null,
+   "data": null,
+   "type": "Timeout",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 7
+   },
+   "describe": "Timeout"
+  },
+  {
+   "seq": 33,
+   "t": 74145.1,
+   "kind": "async.before",
+   "name": null,
+   "aid": 18,
+   "eid": 18,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 36,
+   "t": 74646.6,
+   "kind": "async.before",
+   "name": null,
+   "aid": 19,
+   "eid": 19,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 43,
+   "t": 75170.4,
+   "kind": "async.before",
+   "name": null,
+   "aid": 4,
+   "eid": 4,
+   "request": null,
+   "data": null,
+   "type": "TCPSERVERWRAP",
+   "site": {
+    "fn": "serve",
+    "file": "fixtures/_serve.js",
+    "line": 4,
+    "col": 10
+   },
+   "describe": "TCPSERVERWRAP from serve"
+  },
+  {
+   "seq": 44,
+   "t": 76024.0,
+   "kind": "async.init",
+   "name": null,
+   "aid": 24,
+   "eid": 4,
+   "request": null,
+   "data": null,
+   "type": "HTTPINCOMINGMESSAGE",
+   "site": null,
+   "describe": "HTTPINCOMINGMESSAGE via serve"
+  },
+  {
+   "seq": 52,
+   "t": 77473.7,
+   "kind": "async.before",
+   "name": null,
+   "aid": 4,
+   "eid": 4,
+   "request": null,
+   "data": null,
+   "type": "TCPSERVERWRAP",
+   "site": {
+    "fn": "serve",
+    "file": "fixtures/_serve.js",
+    "line": 4,
+    "col": 10
+   },
+   "describe": "TCPSERVERWRAP from serve"
+  },
+  {
+   "seq": 53,
+   "t": 77687.0,
+   "kind": "async.init",
+   "name": null,
+   "aid": 27,
+   "eid": 4,
+   "request": null,
+   "data": null,
+   "type": "HTTPINCOMINGMESSAGE",
+   "site": null,
+   "describe": "HTTPINCOMINGMESSAGE via serve"
+  },
+  {
+   "seq": 61,
+   "t": 81058.3,
+   "kind": "async.init",
+   "name": null,
+   "aid": 29,
+   "eid": 24,
+   "request": 1,
+   "data": null,
+   "type": "REWIND_REQUEST",
+   "site": null,
+   "describe": "request #1 GET /a"
+  },
+  {
+   "seq": 63,
+   "t": 81320.8,
+   "kind": "http.in",
+   "name": "GET /a",
+   "aid": 29,
+   "eid": 29,
+   "request": 1,
+   "data": {
+    "req": 1,
+    "method": "GET",
+    "url": "/a"
+   }
+  },
+  {
+   "seq": 67,
+   "t": 82001.0,
+   "kind": "async.init",
+   "name": null,
+   "aid": 33,
+   "eid": 29,
+   "request": 1,
+   "data": null,
+   "type": "PROMISE",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/shared_inflight.js",
+    "line": 9,
+    "col": 19
+   },
+   "describe": "PROMISE"
+  },
+  {
+   "seq": 75,
+   "t": 82921.2,
+   "kind": "async.init",
+   "name": null,
+   "aid": 34,
+   "eid": 27,
+   "request": 2,
+   "data": null,
+   "type": "REWIND_REQUEST",
+   "site": null,
+   "describe": "request #2 GET /b"
+  },
+  {
+   "seq": 77,
+   "t": 82977.0,
+   "kind": "http.in",
+   "name": "GET /b",
+   "aid": 34,
+   "eid": 34,
+   "request": 2,
+   "data": {
+    "req": 2,
+    "method": "GET",
+    "url": "/b"
+   }
+  },
+  {
+   "seq": 79,
+   "t": 83142.1,
+   "kind": "async.init",
+   "name": null,
+   "aid": 36,
+   "eid": 34,
+   "request": 2,
+   "data": null,
+   "type": "PROMISE",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/shared_inflight.js",
+    "line": 9,
+    "col": 19
+   },
+   "describe": "PROMISE"
+  },
+  {
+   "seq": 86,
+   "t": 123234.1,
+   "kind": "async.before",
+   "name": null,
+   "aid": 32,
+   "eid": 32,
+   "request": 1,
+   "data": null,
+   "type": "Timeout",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/shared_inflight.js",
+    "line": 5,
+    "col": 40
+   },
+   "describe": "Timeout fetchPrice"
+  },
+  {
+   "seq": 87,
+   "t": 123504.2,
+   "kind": "async.resolve",
+   "name": null,
+   "aid": 31,
+   "eid": 32,
+   "request": 1,
+   "data": null,
+   "type": "PROMISE",
+   "site": {
+    "fn": "load",
+    "file": "fixtures/shared_inflight.js",
+    "line": 5,
+    "col": 23
+   },
+   "describe": "PROMISE from load"
+  },
+  {
+   "seq": 89,
+   "t": 123592.7,
+   "kind": "async.before",
+   "name": null,
+   "aid": 33,
+   "eid": 33,
+   "request": 1,
+   "data": null,
+   "type": "PROMISE",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/shared_inflight.js",
+    "line": 9,
+    "col": 19
+   },
+   "describe": "PROMISE"
+  },
+  {
+   "seq": 90,
+   "t": 123821.9,
+   "kind": "log",
+   "name": "handler /a 10",
+   "aid": null,
+   "eid": 33,
+   "request": 1,
+   "data": {
+    "level": "log"
+   }
+  },
+  {
+   "seq": 101,
+   "t": 129531.3,
+   "kind": "async.before",
+   "name": null,
+   "aid": 36,
+   "eid": 36,
+   "request": 2,
+   "data": null,
+   "type": "PROMISE",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/shared_inflight.js",
+    "line": 9,
+    "col": 19
+   },
+   "describe": "PROMISE"
+  },
+  {
+   "seq": 102,
+   "t": 129553.3,
+   "kind": "log",
+   "name": "handler /b 10",
+   "aid": null,
+   "eid": 36,
+   "request": 2,
+   "data": {
+    "level": "log"
+   }
+  },
+  {
+   "seq": 110,
+   "t": 130268.0,
+   "kind": "async.before",
+   "name": null,
+   "aid": 38,
+   "eid": 38,
+   "request": 1,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/shared_inflight.js",
+    "line": 10,
+    "col": 11
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 112,
+   "t": 130384.4,
+   "kind": "async.before",
+   "name": null,
+   "aid": 40,
+   "eid": 40,
+   "request": 1,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/shared_inflight.js",
+    "line": 11,
+    "col": 7
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 117,
+   "t": 131704.2,
+   "kind": "http.out",
+   "name": "200 GET /a",
+   "aid": null,
+   "eid": 29,
+   "request": 1,
+   "data": {
+    "req": 1,
+    "status": 200,
+    "ms": 50.7328
+   }
+  },
+  {
+   "seq": 120,
+   "t": 131743.6,
+   "kind": "async.before",
+   "name": null,
+   "aid": 41,
+   "eid": 41,
+   "request": 2,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/shared_inflight.js",
+    "line": 11,
+    "col": 7
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 125,
+   "t": 132053.4,
+   "kind": "http.out",
+   "name": "200 GET /b",
+   "aid": null,
+   "eid": 34,
+   "request": 2,
+   "data": {
+    "req": 2,
+    "status": 200,
+    "ms": 49.1877
+   }
+  },
+  {
+   "seq": 154,
+   "t": 133276.4,
+   "kind": "async.before",
+   "name": null,
+   "aid": 10,
+   "eid": 10,
+   "request": null,
+   "data": null,
+   "type": "TCPWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TCPWRAP"
+  },
+  {
+   "seq": 165,
+   "t": 135871.3,
+   "kind": "async.before",
+   "name": null,
+   "aid": 50,
+   "eid": 50,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 8,
+    "col": 11
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 183,
+   "t": 138302.4,
+   "kind": "async.before",
+   "name": null,
+   "aid": 17,
+   "eid": 17,
+   "request": null,
+   "data": null,
+   "type": "TCPWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TCPWRAP"
+  },
+  {
+   "seq": 194,
+   "t": 138866.7,
+   "kind": "async.before",
+   "name": null,
+   "aid": 57,
+   "eid": 57,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 8,
+    "col": 11
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 217,
+   "t": 142632.2,
+   "kind": "async.before",
+   "name": null,
+   "aid": 63,
+   "eid": 63,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 8,
+    "col": 66
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 219,
+   "t": 142648.8,
+   "kind": "async.before",
+   "name": null,
+   "aid": 64,
+   "eid": 64,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 8,
+    "col": 66
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 221,
+   "t": 142655.3,
+   "kind": "async.before",
+   "name": null,
+   "aid": 65,
+   "eid": 65,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 8,
+    "col": 66
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 225,
+   "t": 142800.8,
+   "kind": "async.before",
+   "name": null,
+   "aid": 17,
+   "eid": 17,
+   "request": null,
+   "data": null,
+   "type": "TCPWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TCPWRAP"
+  },
+  {
+   "seq": 231,
+   "t": 143172.0,
+   "kind": "async.before",
+   "name": null,
+   "aid": 17,
+   "eid": 17,
+   "request": null,
+   "data": null,
+   "type": "TCPWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TCPWRAP"
+  },
+  {
+   "seq": 233,
+   "t": 143371.3,
+   "kind": "async.before",
+   "name": null,
+   "aid": 10,
+   "eid": 10,
+   "request": null,
+   "data": null,
+   "type": "TCPWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TCPWRAP"
+  },
+  {
+   "seq": 241,
+   "t": 143959.3,
+   "kind": "async.before",
+   "name": null,
+   "aid": 10,
+   "eid": 10,
+   "request": null,
+   "data": null,
+   "type": "TCPWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/_serve.js",
+    "line": 7,
+    "col": 29
+   },
+   "describe": "TCPWRAP"
+  },
+  {
+   "seq": 245,
+   "t": 144510.8,
+   "kind": "run.end",
+   "name": null,
+   "aid": null,
+   "eid": 0,
+   "request": null,
+   "data": {
+    "code": 0,
+    "mutations": {},
+    "reads": {},
+    "ast_loaded": false
+   }
+  }
+ ],
+ "requests": [
+  {
+   "id": 1,
+   "name": "GET /a",
+   "anchor": 29,
+   "in": {
+    "seq": 63,
+    "t": 81320.8
+   },
+   "out": {
+    "seq": 117,
+    "t": 131704.2,
+    "status": 200,
+    "ms": 50.7328
+   }
+  },
+  {
+   "id": 2,
+   "name": "GET /b",
+   "anchor": 34,
+   "in": {
+    "seq": 77,
+    "t": 82977.0
+   },
+   "out": {
+    "seq": 125,
+    "t": 132053.4,
+    "status": 200,
+    "ms": 49.1877
+   }
+  }
+ ],
+ "mutations": [],
+ "provenance": {
+  "events[].seq,t,kind,name,aid,eid,data,type,site": "observed",
+  "events[].request": "derived",
+  "events[].describe": "derived",
+  "requests[].in,out": "observed",
+  "requests[] (pairing in/out)": "derived",
+  "mutations[].loc,before,after,path,op,seq,t": "observed",
+  "mutations[].writer": "derived",
+  "event_count,story_count,story,callbacks,errors": "observed"
+ }
+}

@@ -1,38 +1,46 @@
-  ◂◂ async tree  run c68f09f8 (bad)  · who scheduled whom
+  ◂◂ async tree  run 0837d2eb (bad)  · who scheduled whom
 
   ◉ main module                                                                                               
   └── TCPSERVERWRAP at demo/traffic.js:26 in <anonymous>                                                      
-      ├── HTTPINCOMINGMESSAGE +1 internal                                                                     
+      ├── HTTPINCOMINGMESSAGE                                                                                 
       │   ├── #1 GET /health                                                                                  
       │   │   ├── → GET /health                                                                               
-      │   │   └── ← 404 GET /health 2.2ms                                                                     
+      │   │   └── ← 404 GET /health 1.6ms                                                                     
       │   └── #2 POST /order                                                                                  
       │       ├── → POST /order                                                                               
-      │       ├── ← 200 POST /order 94.0ms                                                                    
       │       └── FSREQCALLBACK at demo/checkout.js:9 in loadCart                                             
       │           └── FSREQCALLBACK +2 internal                                                               
       │               ├── ✎ currentCart = null → {"order":"A-101","items":[{"sku":"kbd-01","pric…             
       │               │   demo/checkout.js:12:5                                                               
       │               └── Timeout paymentConfirmed at demo/checkout.js:18 in chargePayment                    
-      │                   └── » order A-101: charged $161                                                     
-      ├── #3 POST /order +2 internal                                                                          
+      │                   ├── ◌ currentCart read = {"order":"B-202","items":[{"sku":"dock-04","pri…           
+      │                   │   demo/checkout.js:23:57                                                          
+      │                   ├── » order A-101: charged $161                                                     
+      │                   └── ← 200 POST /order 93.6ms                                                        
+      ├── #3 POST /order +1 internal                                                                          
       │   ├── → POST /order                                                                                   
       │   └── FSREQCALLBACK at demo/checkout.js:9 in loadCart                                                 
       │       └── FSREQCALLBACK +2 internal                                                                   
       │           ├── ✎ currentCart = {"order":"A-101","items":[{"sku":"kbd-01","pric… →                      
       │           │   {"order":"B-202","items":[{"sku":"dock-04","pri…  demo/checkout.js:12:5                 
       │           └── Timeout paymentConfirmed at demo/checkout.js:18 in chargePayment ✖                      
+      │               ├── ◌ currentCart read = {"order":"C-303","items":[{"sku":"cable-03","pr…               
+      │               │   demo/checkout.js:23:57                                                              
       │               ├── ✖ TypeError: Cannot read properties of undefined (reading 'price')                  
       │               │   demo/checkout.js:23                                                                 
+      │               ├── · watched values at error seq 465: currentCart =                                    
+      │               │   {"order":"C-303","items":[{"sku":"cable-03","pr…                                    
       │               └── ◉ exit 1                                                                            
-      └── #4 POST /order +2 internal                                                                          
+      └── #4 POST /order +1 internal                                                                          
           ├── → POST /order                                                                                   
-          ├── ← 200 POST /order 27.7ms                                                                        
           └── FSREQCALLBACK at demo/checkout.js:9 in loadCart                                                 
               └── FSREQCALLBACK +2 internal                                                                   
                   ├── ✎ currentCart = {"order":"B-202","items":[{"sku":"dock-04","pri… →                      
                   │   {"order":"C-303","items":[{"sku":"cable-03","pr…  demo/checkout.js:12:5                 
                   └── Timeout paymentConfirmed at demo/checkout.js:18 in chargePayment                        
-                      └── » order C-303: charged $11                                                          
+                      ├── ◌ currentCart read = {"order":"C-303","items":[{"sku":"cable-03","pr…               
+                      │   demo/checkout.js:23:57                                                              
+                      ├── » order C-303: charged $11                                                          
+                      └── ← 200 POST /order 25.2ms                                                            
 
-  107 quiet async resources with no observable effect hidden (--full shows all)
+  109 quiet async resources with no observable effect hidden (--full shows all)

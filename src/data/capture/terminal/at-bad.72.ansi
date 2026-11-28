@@ -1,0 +1,19 @@
+  [1;38;2;127;90;240m◂◂[0m [1mat[0m  run [38;2;127;90;240m0837d2eb[0m ([1mbad[0m)  [38;2;126;126;140m· seq 267 of 467[0m
+
+  » [38;2;126;126;140m  267[0m  order A-101: charged $161  [38;2;126;126;140min Timeout paymentConfirmed from [0m
+[38;2;126;126;140mchargePayment[0m  [38;2;126;126;140m·[0m [38;2;192;86;122m#2[0m
+  [38;2;126;126;140min flight:[0m [38;2;192;86;122m#2[0m POST /order  [38;2;125;138;46m#3[0m POST /order
+
+  [38;2;127;90;240m◆[0m values come only from recorded writes, reads and error snapshots. A 
+    write --watch doesn't see (through an alias, inside a called        
+    function, in node_modules) can change a variable without trace until
+    the next read                                                       
+
+  [1mcurrentCart[0m[1m [0m[1;38;2;126;126;140mdemo/checkout.js[0m [38;2;126;126;140m┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈[0m [38;2;35;144;92mknown[0m
+    {"order":"B-202","items":[{"sku":"dock-04","price":149},{"sku":"cabl
+    e-03","price":12},{"sku":"mat-05","price":25}]}                     
+  [1m●[0m [1mread at seq 266 by request #2 POST /order (demo/checkout.js:23:57)[0m  
+  [38;2;127;90;240m◆[0m the last recorded whole-value write before it: seq 262 by request #3
+    POST /order (demo/checkout.js:12:5)                                 
+  [38;2;127;90;240m◆[0m latest recorded value, as of seq 266 (1 event before seq 267); not  
+    proven to be the value at seq 267                                   

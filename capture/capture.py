@@ -26,6 +26,7 @@ from pathlib import Path
 SCHEMA_VERSION = 1
 WIDTHS = (110, 72, 46)
 WATCH = "currentCart"
+SHARED_FIXTURE = ("tests/fixtures/shared_inflight.js", "tests/fixtures/_serve.js")
 
 
 # ---- preflight ------------------------------------------------------------------------------------
@@ -108,6 +109,9 @@ def main(argv: list[str] | None = None) -> None:
                 (d / name).write_bytes(show(rewind, sha, name))  # canonical LF blobs, not the worktree
         subprocess.run(["git", "apply", "--unsafe-paths", "-"], input=show(rewind, sha, "demo/fix.patch"),
                        cwd=fixed, check=True, capture_output=True)
+        (work / "fixtures").mkdir()
+        for name in SHARED_FIXTURE:  # Rewind's own test fixture for a promise shared by two requests (F15)
+            (work / "fixtures" / Path(name).name).write_bytes(show(rewind, sha, name))
         os.environ["REWIND_HOME"] = str(home)
         os.environ.pop("NO_COLOR", None)
 
@@ -127,16 +131,25 @@ def main(argv: list[str] | None = None) -> None:
             if label == "good":
                 args.append("--sequential")
             runs[label] = record(cli, render, cwd, args, files, label)
+        runs["shared"] = record(cli, render, work, ["record", "-l", "shared", "--", "node", "fixtures/shared_inflight.js"],
+                                files, "shared")
 
         # 3. views, in colour, at every width
         db = store.connect()
-        loaded = {lb: analysis.Run(store.events(db, store.resolve(db, lb)["id"]), dict(store.resolve(db, lb)))
-                  for lb in runs}
+        loaded = {}
+        for lb in runs:
+            row = store.resolve(db, lb)
+            loaded[lb] = analysis.Run(store.events(db, row["id"]), dict(row), store.sources(db, row["id"]))  # as cli._load
         bad = loaded["bad"]
         a101 = next(e for e in bad.story if e.kind == "log" and "order A-101" in (e.name or ""))
+        shared_b = next(e for e in loaded["shared"].story if e.kind == "log" and "handler /b" in (e.name or ""))
         views = {
             "why-bad": ["why", "bad", "--evidence"],
             "why-bad-seq": ["why", "bad", "--seq", str(a101.seq)],
+            "why-bad-r2": ["why", "bad", "-r", "2", "--evidence"],
+            "pending-bad": ["pending", "bad"],
+            "at-bad": ["at", "bad", str(a101.seq)],
+            "why-shared": ["why", "shared", "--seq", str(shared_b.seq), "--evidence"],
             "why-nowatch": ["why", "nowatch"],
             "timeline-bad": ["timeline", "bad"],
             "timeline-bad-r3": ["timeline", "bad", "-r", "3", "-c"],
@@ -159,13 +172,20 @@ def main(argv: list[str] | None = None) -> None:
                 ansi, plain = c.texts()
                 files[f"terminal/{name}.{w}.ansi"], files[f"terminal/{name}.{w}.txt"] = ansi, plain
 
-        # 4. structured JSON per run, from Rewind's Python API
+        # 4. structured JSON per run, from Rewind's Python API. Every seq a single-run view prints is exported too
+        # (an `http.end` or `async.resolve` cited by `why -r` / a promise wait is not otherwise kept).
+        shown = {lb: set() for lb in loaded}
+        for name, v in commands.items():
+            if len(v["runs"]) == 1:
+                shown[v["runs"][0]] |= cited_seqs(files[f"terminal/{name}.{WIDTHS[0]}.txt"])
         for label, r in loaded.items():
-            files[f"runs/{label}.json"] = dump(run_json(analysis, render, r, label))
+            files[f"runs/{label}.json"] = dump(run_json(analysis, render, r, label, shown[label]))
         investigations = {
             "why-bad": investigation_json(analysis, bad, bad.errors[0]),
             "why-bad-seq": investigation_json(analysis, bad, a101),
             "why-nowatch": investigation_json(analysis, loaded["nowatch"], loaded["nowatch"].errors[0]),
+            "why-bad-r2": investigation_json(analysis, bad, bad.requests[2].outbound),
+            "why-shared": investigation_json(analysis, loaded["shared"], shared_b),
         }
         for name, inv in investigations.items():
             files[f"findings/{name}.json"] = dump(inv)
@@ -180,8 +200,9 @@ def main(argv: list[str] | None = None) -> None:
         # 5. other real artifacts
         for src in ("demo/checkout.js", "demo/prices.json", "demo/fix.patch", "demo/traffic.js", "spikes/RESULTS.md",
                     "README.md", "docs/ARCHITECTURE.md", "docs/handover/FEATURES_AND_LIMITATIONS.md",
-                    "docs/handover/ENGINEERING_LOG.md"):
+                    "docs/handover/ENGINEERING_LOG.md", "docs/handover/TESTING_AND_VERIFICATION.md", *SHARED_FIXTURE):
             files[f"source/{Path(src).name}"] = show(rewind, sha, src).decode("utf-8")
+        files["source/CAUSAL_RESULTS.md"] = show(rewind, sha, "spikes/causal/RESULTS.md").decode("utf-8")  # name clash
         files["source/checkout.instrumented.js"] = instrumented(rewind, work)
         files["source/repo-files.json"] = dump(git(rewind, "ls-tree", "-r", "--name-only", sha).split("\n")[:-1])
         files["source/render.json"] = dump({"PALETTE": render.PALETTE, "LETTERS": render.LETTERS,
@@ -219,6 +240,7 @@ def main(argv: list[str] | None = None) -> None:
             # terminal/<view>.<width>.{ansi,txt}; `runs` = labels whose seqs the view shows (diff: A, then B)
             "views": {**{f"record-{lb}": {"command": r["command"], "runs": [lb]} for lb, r in runs.items()}, **commands},
             "a101_log_seq": a101.seq,
+            "shared_b_log_seq": shared_b.seq,
             "normalisations": normalisations,
             "pytest": pytest_line,
         }
@@ -337,8 +359,14 @@ def referenced(r, analysis) -> set[int]:
     return seqs
 
 
-def run_json(analysis, render, r, label: str) -> dict:
-    keep = referenced(r, analysis)
+def cited_seqs(txt: str) -> set[int]:
+    """Seqs a view prints: `seq N[, N…]` references and timeline rows (the same patterns as src/lib/hotspots.ts)."""
+    out = {int(n) for m in re.finditer(r"\bseq (\d+(?:, \d+)*)", txt) for n in m.group(1).split(", ")}
+    return out | {int(m.group(1)) for m in re.finditer(r"^ +(\d+) +\d+\.\d +[│┃] ", txt, re.M)}
+
+
+def run_json(analysis, render, r, label: str, shown: set[int] = frozenset()) -> dict:
+    keep = referenced(r, analysis) | (shown & set(r.by_seq))
     events = [event_json(analysis, r, e) for e in r.events if e.seq in keep]
     requests = [{"id": q.id, "name": q.inbound.name, "anchor": q.anchor,
                  "in": {"seq": q.inbound.seq, "t": q.inbound.t},

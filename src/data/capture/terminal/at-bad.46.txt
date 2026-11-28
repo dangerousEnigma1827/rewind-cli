@@ -1,0 +1,26 @@
+  ◂◂ at  run 0837d2eb (bad)  · seq 267 of 467
+
+  »   267  order A-101: charged $161  in 
+Timeout paymentConfirmed from chargePayment  ·
+#2
+  in flight: #2 POST /order  #3 POST /order
+
+  ◆ values come only from recorded writes,    
+    reads and error snapshots. A write --watch
+    doesn't see (through an alias, inside a   
+    called function, in node_modules) can     
+    change a variable without trace until the 
+    next read                                 
+
+  currentCart demo/checkout.js ┈┈┈┈┈┈ known
+    {"order":"B-202","items":[{"sku":"dock-04"
+    ,"price":149},{"sku":"cable-03","price":12
+    },{"sku":"mat-05","price":25}]}           
+  ● read at seq 266 by request #2 POST /order 
+    (demo/checkout.js:23:57)                  
+  ◆ the last recorded whole-value write before
+    it: seq 262 by request #3 POST /order     
+    (demo/checkout.js:12:5)                   
+  ◆ latest recorded value, as of seq 266 (1   
+    event before seq 267); not proven to be   
+    the value at seq 267                      

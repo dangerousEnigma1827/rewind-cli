@@ -1,0 +1,40 @@
+  [1;38;2;127;90;240m◂◂[0m [1mwhy[0m  run [38;2;127;90;240mcc95f983[0m ([1mshared[0m)  [38;2;126;126;140m· event seq 102[0m
+
+  » handler /b 10
+
+  [1mfindings[0m [38;2;126;126;140m┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈[0m [1m●[0m [38;2;126;126;140mobserved[0m  [38;2;127;90;240m◆[0m [38;2;126;126;140mderived[0m  [3;38;2;126;126;140m? inferred[0m
+  [1m●[0m [1mlog: handler /b 10[0m                                       [38;2;126;126;140m    seq 102[0m
+  [1m●[0m [1mran inside the callback of PROMISE, created at [0m          [38;2;126;126;140mseq 79, 102[0m
+    [1mfixtures/shared_inflight.js:9[0m                            [38;2;126;126;140m           [0m
+  [38;2;127;90;240m◆[0m causal chain: PROMISE (fixtures/shared_inflight.js:9) ←  [38;2;126;126;140m seq 79, 75[0m
+    request #2 GET /b                                        [38;2;126;126;140m           [0m
+  [38;2;127;90;240m◆[0m belongs to request #2 GET /b: its async ancestry reaches [38;2;126;126;140m     seq 77[0m
+    that request's handler                                   [38;2;126;126;140m           [0m
+  [38;2;127;90;240m◆[0m it continues a promise that request #1 GET /a's code     [38;2;126;126;140m     seq 79[0m
+    created, but #2 GET /b's own code scheduled it (the      [38;2;126;126;140m           [0m
+    await or then ran there), so it is attributed to #2 GET  [38;2;126;126;140m           [0m
+    /b                                                       [38;2;126;126;140m           [0m
+  [1m●[0m [1mthe promise created at fixtures/shared_inflight.js:5 [0m    [38;2;126;126;140m     seq 87[0m
+    [1msettled at seq 87 inside Timeout fetchPrice [0m             [38;2;126;126;140m           [0m
+    [1m(fixtures/shared_inflight.js:5)[0m                          [38;2;126;126;140m           [0m
+  [38;2;127;90;240m◆[0m so this callback ran only after that settlement: it      [38;2;126;126;140m seq 79, 87[0m
+    awaited the promise created at                           [38;2;126;126;140m           [0m
+    fixtures/shared_inflight.js:5 from seq 79 and resumed    [38;2;126;126;140m           [0m
+    46.4 ms later                                            [38;2;126;126;140m           [0m
+  [38;2;127;90;240m◆[0m the settling callback belongs to request #1 GET /a: #2   [38;2;126;126;140m seq 87, 77[0m
+    GET /b waited on work started by request #1 GET /a       [38;2;126;126;140m           [0m
+  [3;38;2;126;126;140m?[0m [3;38;2;126;126;140m#2 GET /b depends on request #1 GET /a's shared [0m         [38;2;126;126;140mseq 87, 102[0m
+    [3;38;2;126;126;140min-flight work (e.g. a cached or single-flight promise, [0m [38;2;126;126;140m           [0m
+    [3;38;2;126;126;140ma lock or an event): a failure or delay there is [0m        [38;2;126;126;140m           [0m
+    [3;38;2;126;126;140minherited by it[0m                                          [38;2;126;126;140m           [0m
+  [38;2;127;90;240m◆[0m request #1 GET /a was active while #2 GET /b was in      [38;2;126;126;140m     seq 90[0m
+    flight (logged)                                          [38;2;126;126;140m           [0m
+
+  [1mcausal chain[0m [38;2;126;126;140m┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈[0m [38;2;126;126;140minnermost first[0m
+    [38;2;126;126;140mPROMISE[0m  [38;2;126;126;140mscheduled in[0m <anonymous> fixtures/shared_inflight.js:9
+  [38;2;126;126;140m↑ [0m[38;2;192;86;122m#2[0m [1mGET /b[0m
+
+  [1mstory of request [0m[1;38;2;192;86;122m#2[0m[1m GET /b[0m [38;2;126;126;140m┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈[0m
+  [38;2;126;126;140mseq[0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140m   ms[0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140mreq[0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140mevent                                          [0m
+  [38;2;126;126;140m 77[0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140m 83.0[0m[38;2;126;126;140m [0m [38;2;126;126;140m│[0m  [38;2;192;86;122m#2[0m   →  GET /b                                         
+  [38;2;126;126;140m102[0m[38;2;126;126;140m [0m[38;2;126;126;140m [0m[38;2;126;126;140m129.6[0m[38;2;126;126;140m [0m [38;2;126;126;140m│[0m  [38;2;192;86;122m#2[0m   »  handler /b 10                                  

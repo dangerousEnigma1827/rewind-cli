@@ -1,0 +1,21 @@
+  [1;38;2;127;90;240m◂◂[0m [1mpending[0m  run [38;2;127;90;240m0837d2eb[0m ([1mbad[0m)  [38;2;126;126;140m· 1 request without a response · 7 [0m
+[38;2;126;126;140munfinished operations[0m
+
+  [1mfindings[0m [38;2;126;126;140m┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈[0m [1m●[0m [38;2;126;126;140mobserved[0m  [38;2;127;90;240m◆[0m [38;2;126;126;140mderived[0m  [3;38;2;126;126;140m? inferred[0m
+  [1m●[0m [1mrecording complete: the program exited with code 1 after an uncaught[0m
+    [1merror (seq 465)[0m                                                     
+  [38;2;127;90;240m◆[0m 4 requests: 3 completed, 0 failed (5xx), 0 cancelled by the client, 
+    1 without a response                                                
+  [38;2;127;90;240m◆[0m request #3 POST /order arrived (seq 223) but no response was        
+    recorded: the process exited after an uncaught error                
+  [38;2;127;90;240m◆[0m outside any request: PROMISE created at demo/traffic.js:26 never    
+    settled when the recording ended                                    
+  [38;2;127;90;240m◆[0m outside any request: PROMISE created at demo/traffic.js:32 never    
+    settled when the recording ended (×4)                               
+  [38;2;127;90;240m◆[0m outside any request: PROMISE from send created at demo/traffic.js:16
+    never settled when the recording ended                              
+  [38;2;127;90;240m◆[0m outside any request: Timeout onStreamTimeout created at             
+    demo/traffic.js:18 was not due yet (5000 ms timer) when the         
+    recording ended                                                     
+  [38;2;127;90;240m◆[0m not listed: 1 unfinished operation under requests that already      
+    responded or were cancelled                                         
