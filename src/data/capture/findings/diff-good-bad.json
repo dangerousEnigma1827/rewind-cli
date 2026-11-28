@@ -2,169 +2,169 @@
  "a": [
   {
    "token": "#1 http.in GET /health",
-   "seq": 43
+   "seq": 46
   },
   {
    "token": "#1 http.out 404 GET /health",
-   "seq": 59
+   "seq": 63
   },
   {
    "token": "#2 http.in POST /order",
-   "seq": 117
+   "seq": 124
   },
   {
    "token": "#2 ▸ FSREQCALLBACK from loadCart @ demo/checkout.js:9",
-   "seq": 146
+   "seq": 153
   },
   {
    "token": "#2 ✎ currentCart = @ demo/checkout.js:12:5",
-   "seq": 156
+   "seq": 163
   },
   {
    "token": "#2 ▸ Timeout paymentConfirmed from chargePayment @ demo/checkout.js:18",
-   "seq": 159
+   "seq": 166
   },
   {
    "token": "#2 log order A-101: charged $128",
-   "seq": 160
+   "seq": 168
   },
   {
    "token": "#2 http.out 200 POST /order",
-   "seq": 173
+   "seq": 183
   },
   {
    "token": "#3 http.in POST /order",
-   "seq": 224
+   "seq": 237
   },
   {
    "token": "#3 ▸ FSREQCALLBACK from loadCart @ demo/checkout.js:9",
-   "seq": 253
+   "seq": 266
   },
   {
    "token": "#3 ✎ currentCart = @ demo/checkout.js:12:5",
-   "seq": 263
+   "seq": 276
   },
   {
    "token": "#3 ▸ Timeout paymentConfirmed from chargePayment @ demo/checkout.js:18",
-   "seq": 268
+   "seq": 281
   },
   {
    "token": "#3 log order B-202: charged $186",
-   "seq": 269
+   "seq": 283
   },
   {
    "token": "#3 http.out 200 POST /order",
-   "seq": 282
+   "seq": 298
   },
   {
    "token": "#4 http.in POST /order",
-   "seq": 333
+   "seq": 352
   },
   {
    "token": "#4 ▸ FSREQCALLBACK from loadCart @ demo/checkout.js:9",
-   "seq": 362
+   "seq": 381
   },
   {
    "token": "#4 ✎ currentCart = @ demo/checkout.js:12:5",
-   "seq": 372
+   "seq": 391
   },
   {
    "token": "#4 ▸ Timeout paymentConfirmed from chargePayment @ demo/checkout.js:18",
-   "seq": 375
+   "seq": 394
   },
   {
    "token": "#4 log order C-303: charged $11",
-   "seq": 376
+   "seq": 396
   },
   {
    "token": "#4 http.out 200 POST /order",
-   "seq": 388
+   "seq": 410
   },
   {
    "token": "run.end exit 0",
-   "seq": 443
+   "seq": 470
   }
  ],
  "b": [
   {
    "token": "#1 http.in GET /health",
-   "seq": 43
+   "seq": 46
   },
   {
    "token": "#1 http.out 404 GET /health",
-   "seq": 59
+   "seq": 63
   },
   {
    "token": "#2 http.in POST /order",
-   "seq": 138
+   "seq": 145
   },
   {
    "token": "#2 ▸ FSREQCALLBACK from loadCart @ demo/checkout.js:9",
-   "seq": 167
+   "seq": 174
   },
   {
    "token": "#2 ✎ currentCart = @ demo/checkout.js:12:5",
-   "seq": 177
+   "seq": 184
   },
   {
    "token": "#3 http.in POST /order",
-   "seq": 215
+   "seq": 223
   },
   {
    "token": "#3 ▸ FSREQCALLBACK from loadCart @ demo/checkout.js:9",
-   "seq": 244
+   "seq": 252
   },
   {
    "token": "#3 ✎ currentCart = @ demo/checkout.js:12:5",
-   "seq": 254
+   "seq": 262
   },
   {
    "token": "#2 ▸ Timeout paymentConfirmed from chargePayment @ demo/checkout.js:18",
-   "seq": 259
+   "seq": 265
   },
   {
    "token": "#2 log order A-101: charged $161",
-   "seq": 260
+   "seq": 267
   },
   {
    "token": "#2 http.out 200 POST /order",
-   "seq": 274
+   "seq": 282
   },
   {
    "token": "#4 http.in POST /order",
-   "seq": 351
+   "seq": 362
   },
   {
    "token": "#4 ▸ FSREQCALLBACK from loadCart @ demo/checkout.js:9",
-   "seq": 380
+   "seq": 391
   },
   {
    "token": "#4 ✎ currentCart = @ demo/checkout.js:12:5",
-   "seq": 390
+   "seq": 401
   },
   {
    "token": "#4 ▸ Timeout paymentConfirmed from chargePayment @ demo/checkout.js:18",
-   "seq": 393
+   "seq": 404
   },
   {
    "token": "#4 log order C-303: charged $11",
-   "seq": 394
-  },
-  {
-   "token": "#4 http.out 200 POST /order",
    "seq": 406
   },
   {
+   "token": "#4 http.out 200 POST /order",
+   "seq": 419
+  },
+  {
    "token": "#3 ▸ Timeout paymentConfirmed from chargePayment @ demo/checkout.js:18",
-   "seq": 448
+   "seq": 463
   },
   {
    "token": "#3 error.uncaught Cannot read properties of undefined (reading 'price')",
-   "seq": 449
+   "seq": 465
   },
   {
    "token": "run.end exit 1",
-   "seq": 450
+   "seq": 467
   }
  ],
  "opcodes": [
@@ -222,7 +222,7 @@
    "level": "derived",
    "text": "identical up to and including: #2 ✎ currentCart = @ demo/checkout.js:12:5",
    "evidence": [
-    156
+    163
    ],
    "run": "A"
   },
@@ -230,7 +230,7 @@
    "level": "observed",
    "text": "next, A does: #2 ▸ Timeout paymentConfirmed from chargePayment @ demo/checkout.js:18",
    "evidence": [
-    159
+    166
    ],
    "run": "A"
   },
@@ -238,7 +238,7 @@
    "level": "observed",
    "text": "next, B does: #3 http.in POST /order",
    "evidence": [
-    215
+    223
    ],
    "run": "B"
   },
@@ -246,7 +246,7 @@
    "level": "derived",
    "text": "that step also happens in A, but 3 step(s) later: the interleaving changed, not the code path",
    "evidence": [
-    224
+    237
    ],
    "run": "A"
   },
@@ -260,7 +260,7 @@
    "level": "derived",
    "text": "4 step(s) only in A, e.g. #2 log order A-101: charged $128",
    "evidence": [
-    160
+    168
    ],
    "run": "A"
   },
@@ -268,7 +268,7 @@
    "level": "derived",
    "text": "3 step(s) only in B, e.g. #2 log order A-101: charged $161",
    "evidence": [
-    260
+    267
    ],
    "run": "B"
   },
@@ -276,7 +276,7 @@
    "level": "inferred",
    "text": "run B fails and A does not. The first divergence above is the earliest observable point where they part ways; it is the place to start, not necessarily the cause. Run `rewind why` on B for the causal story.",
    "evidence": [
-    449
+    465
    ],
    "run": "B"
   }

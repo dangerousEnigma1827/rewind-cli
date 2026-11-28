@@ -1,0 +1,126 @@
+{
+ "run": "cc95f983",
+ "target": 102,
+ "request": 2,
+ "findings": [
+  {
+   "level": "observed",
+   "text": "log: handler /b 10",
+   "evidence": [
+    102
+   ],
+   "run": null
+  },
+  {
+   "level": "observed",
+   "text": "ran inside the callback of PROMISE, created at fixtures/shared_inflight.js:9",
+   "evidence": [
+    79,
+    102
+   ],
+   "run": null
+  },
+  {
+   "level": "derived",
+   "text": "causal chain: PROMISE (fixtures/shared_inflight.js:9) ← request #2 GET /b",
+   "evidence": [
+    79,
+    75
+   ],
+   "run": null
+  },
+  {
+   "level": "derived",
+   "text": "belongs to request #2 GET /b: its async ancestry reaches that request's handler",
+   "evidence": [
+    77
+   ],
+   "run": null
+  },
+  {
+   "level": "derived",
+   "text": "it continues a promise that request #1 GET /a's code created, but #2 GET /b's own code scheduled it (the await or then ran there), so it is attributed to #2 GET /b",
+   "evidence": [
+    79
+   ],
+   "run": null
+  },
+  {
+   "level": "observed",
+   "text": "the promise created at fixtures/shared_inflight.js:5 settled at seq 87 inside Timeout fetchPrice (fixtures/shared_inflight.js:5)",
+   "evidence": [
+    87
+   ],
+   "run": null
+  },
+  {
+   "level": "derived",
+   "text": "so this callback ran only after that settlement: it awaited the promise created at fixtures/shared_inflight.js:5 from seq 79 and resumed 46.4 ms later",
+   "evidence": [
+    79,
+    87
+   ],
+   "run": null
+  },
+  {
+   "level": "derived",
+   "text": "the settling callback belongs to request #1 GET /a: #2 GET /b waited on work started by request #1 GET /a",
+   "evidence": [
+    87,
+    77
+   ],
+   "run": null
+  },
+  {
+   "level": "inferred",
+   "text": "#2 GET /b depends on request #1 GET /a's shared in-flight work (e.g. a cached or single-flight promise, a lock or an event): a failure or delay there is inherited by it",
+   "evidence": [
+    87,
+    102
+   ],
+   "run": null
+  },
+  {
+   "level": "derived",
+   "text": "request #1 GET /a was active while #2 GET /b was in flight (logged)",
+   "evidence": [
+    90
+   ],
+   "run": null
+  }
+ ],
+ "chain": [
+  {
+   "seq": 79,
+   "aid": 36,
+   "type": "PROMISE",
+   "name": null,
+   "describe": "PROMISE",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "fixtures/shared_inflight.js",
+    "line": 9,
+    "col": 19
+   },
+   "request": null
+  },
+  {
+   "seq": 75,
+   "aid": 34,
+   "type": "REWIND_REQUEST",
+   "name": null,
+   "describe": "request #2 GET /b",
+   "site": null,
+   "request": 2
+  }
+ ],
+ "branch": [
+  77,
+  102
+ ],
+ "provenance": {
+  "findings[].level": "copied from Finding.level",
+  "chain": "derived",
+  "branch": "derived"
+ }
+}

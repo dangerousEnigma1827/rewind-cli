@@ -1,0 +1,40 @@
+  ◂◂ why  run cc95f983 (shared)  · event seq 102
+
+  » handler /b 10
+
+  findings ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ ● observed  ◆ derived  ? inferred
+  ● log: handler /b 10                                           seq 102
+  ● ran inside the callback of PROMISE, created at           seq 79, 102
+    fixtures/shared_inflight.js:9                                       
+  ◆ causal chain: PROMISE (fixtures/shared_inflight.js:9) ←   seq 79, 75
+    request #2 GET /b                                                   
+  ◆ belongs to request #2 GET /b: its async ancestry reaches      seq 77
+    that request's handler                                              
+  ◆ it continues a promise that request #1 GET /a's code          seq 79
+    created, but #2 GET /b's own code scheduled it (the                 
+    await or then ran there), so it is attributed to #2 GET             
+    /b                                                                  
+  ● the promise created at fixtures/shared_inflight.js:5          seq 87
+    settled at seq 87 inside Timeout fetchPrice                         
+    (fixtures/shared_inflight.js:5)                                     
+  ◆ so this callback ran only after that settlement: it       seq 79, 87
+    awaited the promise created at                                      
+    fixtures/shared_inflight.js:5 from seq 79 and resumed               
+    46.4 ms later                                                       
+  ◆ the settling callback belongs to request #1 GET /a: #2    seq 87, 77
+    GET /b waited on work started by request #1 GET /a                  
+  ? #2 GET /b depends on request #1 GET /a's shared          seq 87, 102
+    in-flight work (e.g. a cached or single-flight promise,             
+    a lock or an event): a failure or delay there is                    
+    inherited by it                                                     
+  ◆ request #1 GET /a was active while #2 GET /b was in           seq 90
+    flight (logged)                                                     
+
+  causal chain ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ innermost first
+    PROMISE  scheduled in <anonymous> fixtures/shared_inflight.js:9
+  ↑ #2 GET /b
+
+  story of request #2 GET /b ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+  seq     ms     req     event                                          
+   77   83.0  │  #2   →  GET /b                                         
+  102  129.6  │  #2   »  handler /b 10                                  

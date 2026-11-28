@@ -1,12 +1,12 @@
 {
  "schema_version": 1,
  "rewind": {
-  "sha": "388fe457558ec7c145b76572731f86e07839bbf0",
-  "short": "388fe45",
+  "sha": "f8fb827b93aea97e6e53d8259169d64ea31c0061",
+  "short": "f8fb827",
   "version": "0.1.0",
   "repo": "https://github.com/dangerousEnigma1827/Rewind"
  },
- "captured_at": "2026-11-23T12:44:38+00:00",
+ "captured_at": "2026-11-28T17:15:10+00:00",
  "platform": {
   "os": "Windows",
   "release": "11",
@@ -26,50 +26,60 @@
  },
  "runs": {
   "bad": {
-   "id": "c68f09f8",
+   "id": "0837d2eb",
    "label": "bad",
    "command": "rewind record -l bad -w currentCart -- node demo/traffic.js",
    "exit_code": 1,
    "status": "failed",
-   "event_count": 451,
+   "event_count": 468,
    "error_count": 1,
    "watch": [
     "currentCart"
    ]
   },
   "nowatch": {
-   "id": "8532372a",
+   "id": "3ca3413d",
    "label": "nowatch",
    "command": "rewind record -l nowatch -- node demo/traffic.js",
    "exit_code": 1,
    "status": "failed",
-   "event_count": 425,
+   "event_count": 442,
    "error_count": 1,
    "watch": []
   },
   "good": {
-   "id": "472d0408",
+   "id": "2314f1ff",
    "label": "good",
    "command": "rewind record -l good -w currentCart -- node demo/traffic.js --sequential",
    "exit_code": 0,
    "status": "ok",
-   "event_count": 444,
+   "event_count": 471,
    "error_count": 0,
    "watch": [
     "currentCart"
    ]
   },
   "fixed": {
-   "id": "08e3540f",
+   "id": "7efa607a",
    "label": "fixed",
    "command": "rewind record -l fixed -w currentCart -- node demo/traffic.js",
    "exit_code": 0,
    "status": "ok",
-   "event_count": 515,
+   "event_count": 568,
    "error_count": 0,
    "watch": [
     "currentCart"
    ]
+  },
+  "shared": {
+   "id": "cc95f983",
+   "label": "shared",
+   "command": "rewind record -l shared -- node fixtures/shared_inflight.js",
+   "exit_code": 0,
+   "status": "ok",
+   "event_count": 246,
+   "error_count": 0,
+   "watch": []
   }
  },
  "views": {
@@ -97,6 +107,12 @@
     "fixed"
    ]
   },
+  "record-shared": {
+   "command": "rewind record -l shared -- node fixtures/shared_inflight.js",
+   "runs": [
+    "shared"
+   ]
+  },
   "why-bad": {
    "command": "rewind why bad --evidence",
    "runs": [
@@ -104,9 +120,33 @@
    ]
   },
   "why-bad-seq": {
-   "command": "rewind why bad --seq 260",
+   "command": "rewind why bad --seq 267",
    "runs": [
     "bad"
+   ]
+  },
+  "why-bad-r2": {
+   "command": "rewind why bad -r 2 --evidence",
+   "runs": [
+    "bad"
+   ]
+  },
+  "pending-bad": {
+   "command": "rewind pending bad",
+   "runs": [
+    "bad"
+   ]
+  },
+  "at-bad": {
+   "command": "rewind at bad 267",
+   "runs": [
+    "bad"
+   ]
+  },
+  "why-shared": {
+   "command": "rewind why shared --seq 102 --evidence",
+   "runs": [
+    "shared"
    ]
   },
   "why-nowatch": {
@@ -157,7 +197,8 @@
    ]
   }
  },
- "a101_log_seq": 260,
+ "a101_log_seq": 267,
+ "shared_b_log_seq": 102,
  "normalisations": [
   {
    "prefix": "<workdir>",
@@ -178,7 +219,8 @@
     "terminal/record-nowatch.46.txt": 4,
     "runs/bad.json": 4,
     "runs/nowatch.json": 4,
-    "runs/good.json": 1
+    "runs/good.json": 1,
+    "runs/shared.json": 1
    }
   },
   {
@@ -189,5 +231,5 @@
    }
   }
  ],
- "pytest": "54 passed"
+ "pytest": "154 passed"
 }

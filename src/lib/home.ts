@@ -26,15 +26,20 @@ export const eventMetric = {
 
 // ---- command showcase ---------------------------------------------------------------------------------
 
-/** Every command in rewind/cli.py (six at the captured sha), each with its real captured output. */
+/** The README's commands that print analysis, each with its real captured output. `key` is the tab id. */
 export const COMMANDS = [
-  { name: 'record', view: 'record-bad', desc: 'Run a Node.js program under the recorder. No code changes.' },
-  { name: 'runs', view: 'runs', desc: 'List the runs recorded here, newest first.' },
-  { name: 'timeline', view: 'timeline-bad', desc: 'The run’s story in order: requests, logs, writes and errors.' },
-  { name: 'tree', view: 'tree-bad', desc: 'Who scheduled whom: the async causality tree.' },
-  { name: 'why', view: 'why-bad', desc: 'Explain an error, or any event, with graded evidence.' },
-  { name: 'diff', view: 'diff-good-bad', desc: 'Compare two runs and find where they first part ways.' },
+  { key: 'record', name: 'record', view: 'record-bad', desc: 'Run a Node.js program under the recorder. No code changes.' },
+  { key: 'why', name: 'why', view: 'why-bad', desc: 'Explain an error, or any event, with graded evidence.' },
+  { key: 'why-r', name: 'why -r', view: 'why-bad-r2', desc: 'Which callback sent a request’s response, and the path from arrival to res.end().' },
+  { key: 'timeline', name: 'timeline', view: 'timeline-bad', desc: 'The run’s story in order: requests, logs, reads, writes and errors.' },
+  { key: 'tree', name: 'tree', view: 'tree-bad', desc: 'Who scheduled whom: the async causality tree.' },
+  { key: 'pending', name: 'pending', view: 'pending-bad', desc: 'Requests that never finished, and what they were still waiting on.' },
+  { key: 'at', name: 'at', view: 'at-bad', desc: 'Each watched variable at one event, from the recorded writes and reads.' },
+  { key: 'diff', name: 'diff', view: 'diff-good-bad', desc: 'Compare two runs and find where they first part ways.' },
 ] as const;
+/** README commands not given a terminal of their own here: `runs` lists recordings; bare `rewind` (or `rewind ui`)
+ *  opens the interactive terminal app, which has no captured text output. */
+export const ALSO = ['/', 'runs'] as const;
 
 export const showcase = () => COMMANDS.map((c) => ({
   ...c,
@@ -53,6 +58,9 @@ export function preview() {
   const label = new Map(lanes.map((l, i) => [l.id, `Customer ${'ABCDEFGH'[i]}`]));
   const crashLane = lanes.find((l) => l.end === 'error')!;
   const overwrite = r.events[whyBad.findings.find((f) => f.level === 'observed' && f.text.startsWith('last write'))!.evidence[0]];
+  // ● the crashing request's recorded read of the cart; ◆ "it read request #N's value" is Rewind's derivation from it
+  const read = r.events[whyBad.findings.find((f) => f.level === 'observed' && / read `currentCart` at /.test(f.text))!.evidence[0]];
+  const readOther = whyBad.findings.some((f) => f.level === 'derived' && f.evidence.includes(read.seq) && /it read request #\d+'s value$/.test(f.text));
   const start = Math.min(...lanes.map((l) => l.inMs)), end = Math.max(...lanes.map((l) => l.endMs));
   const inference = whyBad.findings.find((f) => f.level === 'inferred')!.text;
   return {
@@ -60,6 +68,7 @@ export function preview() {
     holders: r.holders.map((h) => ({ ...h, by: label.get(h.writer ?? -1) ?? '' })),
     crash: { lane: label.get(crashLane.id)!, seq: crashLane.markers.find((m) => m.kind.startsWith('error.'))!.seq },
     overwrite: { by: label.get(overwrite.request!)!, seq: overwrite.seq, ms: overwrite.ms },
+    read: { by: label.get(read.request!)!, seq: read.seq, ms: read.ms, loc: read.loc!, readOther },
     start, end, inference, runId: r.id,
   };
 }

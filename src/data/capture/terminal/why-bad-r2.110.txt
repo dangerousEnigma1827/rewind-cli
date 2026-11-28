@@ -1,0 +1,59 @@
+  ◂◂ why  run 0837d2eb (bad)  · response of request #2
+
+  ← 200 POST /order 93.6ms
+
+  findings ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ ● observed  ◆ derived  ? inferred
+  ● http.out: 200 POST /order                                                                          seq 282
+  ● ran inside the callback of request #2 POST /order                                             seq 143, 282
+  ◆ belongs to request #2 POST /order: its async ancestry reaches that                                 seq 145
+    request's handler                                                                                         
+  ● res.end() was called in Timeout paymentConfirmed from chargePayment                                seq 270
+    at demo/checkout.js:36                                                                                    
+  ◆ path to the response (→ scheduled, ⇠ waited until settled, … no      seq 145, 174, 177, 180, 183, 265, 270
+    recorded link; ms since this request arrived): arrived +0.0 ms  →                                         
+    FSREQCALLBACK from loadCart demo/checkout.js:9 +3.2 ms  → 3 internal                                      
+    steps +4.3 ms  → Timeout paymentConfirmed from chargePayment                                              
+    demo/checkout.js:18 +90.5 ms  end() +93.0 ms                                                              
+  ◆ most of the time (86.2 of 93.0 ms) passed between FSREQCALLBACK via                           seq 183, 265
+    loadCart and Timeout paymentConfirmed from chargePayment                                                  
+    (demo/checkout.js:18)                                                                                     
+  ◆ request #3 POST /order was active while #2 POST /order was in flight                          seq 223, 262
+    (arrived, wrote state)                                                                                    
+  ● request #2 POST /order read `currentCart` at demo/checkout.js:23:57                                seq 266
+    (seq 266), value                                                                                          
+    {"order":"B-202","items":[{"sku":"dock-04","price":149},{"sku":"cabl                                      
+    e-03","price":12},{"sku":"mat-05","price":25}]}                                                           
+  ● last write to `currentCart` before this point: `currentCart` = at                                  seq 262
+    demo/checkout.js:12:5, new value                                                                          
+    {"order":"B-202","items":[{"sku":"dock-04","price":149},{"sku":"cabl                                      
+    e-03","price":12},{"sku":"mat-05","price":25}]}                                                           
+  ◆ that write was made by request #3 POST /order                                                      seq 262
+  ◆ #2 POST /order set `currentCart` itself (seq 184); request #3                            seq 184, 262, 282
+    overwrote it (seq 262) before this point (seq 282)                                                        
+  ◆ #2 POST /order read `currentCart` (seq 266) after request #3's write                     seq 184, 262, 266
+    (seq 262), with no write of its own in between: by the recorded                                           
+    writes, it read request #3's value                                                                        
+  ? likely a race between concurrent requests: #2 POST /order computed                  seq 184, 262, 266, 282
+    with request #3's data instead of its own                                                                 
+
+  causal chain ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ innermost first
+    #2 POST /order
+
+  path to the response ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ → scheduled  ⇠ awaited  … no link
+   +0.0 ms   #2 arrived                                                                                       
+   +3.2 ms → FSREQCALLBACK from loadCart demo/checkout.js:9                                                   
+   +4.3 ms → 3 internal steps                                                                                 
+  +90.5 ms → Timeout paymentConfirmed from chargePayment demo/checkout.js:18                                  
+  +93.0 ms ↤ res.end()                                                                                        
+
+  story of request #2 POST /order ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ + other requests' writes to watched variables
+  seq     ms     req     event                                                                                
+  145  132.0  │  #2   →  POST /order                                                                          
+  184  136.8  │  #2   ✎  currentCart = null → {"order":"A-101","items":[{"sku":"kbd-01","pric…                
+                         demo/checkout.js:12:5                                                                
+  262  166.7  │  #3   ✎  currentCart = {"order":"A-101","items":[{"sku":"kbd-01","pric… →                     
+                         {"order":"B-202","items":[{"sku":"dock-04","pri…  demo/checkout.js:12:5              
+  266  223.1  │  #2   ◌  currentCart read = {"order":"B-202","items":[{"sku":"dock-04","pri…                  
+                         demo/checkout.js:23:57                                                               
+  267  223.3  │  #2   »  order A-101: charged $161                                                            
+  282  225.5  │  #2   ←  200 POST /order 93.6ms                                                               

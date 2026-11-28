@@ -1,0 +1,478 @@
+  ◂◂ why  run 0837d2eb (bad)  · response of 
+request #2
+
+  ← 200 POST /order 93.6ms
+
+  findings ┈┈┈ ● observed  ◆ derived  ? 
+inferred
+  ● http                               seq 282
+    .out                                      
+    :                                         
+    200                                       
+    POST                                      
+    /ord                                      
+    er                                        
+  ● ran                           seq 143, 282
+    insi                                      
+    de                                        
+    the                                       
+    call                                      
+    back                                      
+     of                                       
+    requ                                      
+    est                                       
+    #2                                        
+    POST                                      
+    /ord                                      
+    er                                        
+  ◆ belo                               seq 145
+    ngs                                       
+    to                                        
+    requ                                      
+    est                                       
+    #2                                        
+    POST                                      
+    /ord                                      
+    er:                                       
+    its                                       
+    asyn                                      
+    c                                         
+    ance                                      
+    stry                                      
+                                              
+    reac                                      
+    hes                                       
+    that                                      
+    requ                                      
+    est'                                      
+    s                                         
+    hand                                      
+    ler                                       
+  ● res.                               seq 270
+    end(                                      
+    )                                         
+    was                                       
+    call                                      
+    ed                                        
+    in                                        
+    Time                                      
+    out                                       
+    paym                                      
+    entC                                      
+    onfi                                      
+    rmed                                      
+                                              
+    from                                      
+    char                                      
+    gePa                                      
+    ymen                                      
+    t at                                      
+    demo                                      
+    /che                                      
+    ckou                                      
+    t.js                                      
+    :36                                       
+  ◆ path seq 145, 174, 177, 180, 183, 265, 270
+    to                                        
+    the                                       
+    resp                                      
+    onse                                      
+     (→                                       
+    sche                                      
+    dule                                      
+    d, ⇠                                      
+    wait                                      
+    ed                                        
+    unti                                      
+    l                                         
+    sett                                      
+    led,                                      
+     …                                        
+    no                                        
+    reco                                      
+    rded                                      
+                                              
+    link                                      
+    ; ms                                      
+    sinc                                      
+    e                                         
+    this                                      
+    requ                                      
+    est                                       
+    arri                                      
+    ved)                                      
+    :                                         
+    arri                                      
+    ved                                       
+    +0.0                                      
+    ms                                        
+    →                                         
+    FSRE                                      
+    QCAL                                      
+    LBAC                                      
+    K                                         
+    from                                      
+    load                                      
+    Cart                                      
+                                              
+    demo                                      
+    /che                                      
+    ckou                                      
+    t.js                                      
+    :9                                        
+    +3.2                                      
+    ms                                        
+    → 3                                       
+    inte                                      
+    rnal                                      
+                                              
+    step                                      
+    s                                         
+    +4.3                                      
+    ms                                        
+    →                                         
+    Time                                      
+    out                                       
+    paym                                      
+    entC                                      
+    onfi                                      
+    rmed                                      
+                                              
+    from                                      
+    char                                      
+    gePa                                      
+    ymen                                      
+    t                                         
+    demo                                      
+    /che                                      
+    ckou                                      
+    t.js                                      
+    :18                                       
+    +90.                                      
+    5 ms                                      
+    end(                                      
+    )                                         
+    +93.                                      
+    0 ms                                      
+  ◆ most                          seq 183, 265
+    of                                        
+    the                                       
+    time                                      
+    (86.                                      
+    2 of                                      
+    93.0                                      
+    ms)                                       
+    pass                                      
+    ed                                        
+    betw                                      
+    een                                       
+    FSRE                                      
+    QCAL                                      
+    LBAC                                      
+    K                                         
+    via                                       
+    load                                      
+    Cart                                      
+     and                                      
+    Time                                      
+    out                                       
+    paym                                      
+    entC                                      
+    onfi                                      
+    rmed                                      
+                                              
+    from                                      
+    char                                      
+    gePa                                      
+    ymen                                      
+    t                                         
+    (dem                                      
+    o/ch                                      
+    ecko                                      
+    ut.j                                      
+    s:18                                      
+    )                                         
+  ◆ requ                          seq 223, 262
+    est                                       
+    #3                                        
+    POST                                      
+    /ord                                      
+    er                                        
+    was                                       
+    acti                                      
+    ve                                        
+    whil                                      
+    e #2                                      
+    POST                                      
+    /ord                                      
+    er                                        
+    was                                       
+    in                                        
+    flig                                      
+    ht                                        
+    (arr                                      
+    ived                                      
+    ,                                         
+    wrot                                      
+    e                                         
+    stat                                      
+    e)                                        
+  ● requ                               seq 266
+    est                                       
+    #2                                        
+    POST                                      
+    /ord                                      
+    er                                        
+    read                                      
+    `cur                                      
+    rent                                      
+    Cart                                      
+    ` at                                      
+    demo                                      
+    /che                                      
+    ckou                                      
+    t.js                                      
+    :23:                                      
+    57                                        
+    (seq                                      
+    266)                                      
+    ,                                         
+    valu                                      
+    e                                         
+    {"or                                      
+    der"                                      
+    :"B-                                      
+    202"                                      
+    ,"it                                      
+    ems"                                      
+    :[{"                                      
+    sku"                                      
+    :"do                                      
+    ck-0                                      
+    4","                                      
+    pric                                      
+    e":1                                      
+    49},                                      
+    {"sk                                      
+    u":"                                      
+    cabl                                      
+    e-03                                      
+    ","p                                      
+    rice                                      
+    ":12                                      
+    },{"                                      
+    sku"                                      
+    :"ma                                      
+    t-05                                      
+    ","p                                      
+    rice                                      
+    ":25                                      
+    }]}                                       
+  ● last                               seq 262
+    writ                                      
+    e to                                      
+    `cur                                      
+    rent                                      
+    Cart                                      
+    `                                         
+    befo                                      
+    re                                        
+    this                                      
+    poin                                      
+    t:                                        
+    `cur                                      
+    rent                                      
+    Cart                                      
+    ` =                                       
+    at                                        
+    demo                                      
+    /che                                      
+    ckou                                      
+    t.js                                      
+    :12:                                      
+    5,                                        
+    new                                       
+    valu                                      
+    e                                         
+    {"or                                      
+    der"                                      
+    :"B-                                      
+    202"                                      
+    ,"it                                      
+    ems"                                      
+    :[{"                                      
+    sku"                                      
+    :"do                                      
+    ck-0                                      
+    4","                                      
+    pric                                      
+    e":1                                      
+    49},                                      
+    {"sk                                      
+    u":"                                      
+    cabl                                      
+    e-03                                      
+    ","p                                      
+    rice                                      
+    ":12                                      
+    },{"                                      
+    sku"                                      
+    :"ma                                      
+    t-05                                      
+    ","p                                      
+    rice                                      
+    ":25                                      
+    }]}                                       
+  ◆ that                               seq 262
+    writ                                      
+    e                                         
+    was                                       
+    made                                      
+    by                                        
+    requ                                      
+    est                                       
+    #3                                        
+    POST                                      
+    /ord                                      
+    er                                        
+  ◆ #2                       seq 184, 262, 282
+    POST                                      
+    /ord                                      
+    er                                        
+    set                                       
+    `cur                                      
+    rent                                      
+    Cart                                      
+    `                                         
+    itse                                      
+    lf                                        
+    (seq                                      
+    184)                                      
+    ;                                         
+    requ                                      
+    est                                       
+    #3                                        
+    over                                      
+    wrot                                      
+    e it                                      
+    (seq                                      
+    262)                                      
+    befo                                      
+    re                                        
+    this                                      
+    poin                                      
+    t                                         
+    (seq                                      
+    282)                                      
+  ◆ #2                       seq 184, 262, 266
+    POST                                      
+    /ord                                      
+    er                                        
+    read                                      
+    `cur                                      
+    rent                                      
+    Cart                                      
+    `                                         
+    (seq                                      
+    266)                                      
+    afte                                      
+    r                                         
+    requ                                      
+    est                                       
+    #3's                                      
+    writ                                      
+    e                                         
+    (seq                                      
+    262)                                      
+    ,                                         
+    with                                      
+    no                                        
+    writ                                      
+    e of                                      
+    its                                       
+    own                                       
+    in                                        
+    betw                                      
+    een:                                      
+     by                                       
+    the                                       
+    reco                                      
+    rded                                      
+                                              
+    writ                                      
+    es,                                       
+    it                                        
+    read                                      
+    requ                                      
+    est                                       
+    #3's                                      
+    valu                                      
+    e                                         
+  ? like                seq 184, 262, 266, 282
+    ly a                                      
+    race                                      
+    betw                                      
+    een                                       
+    conc                                      
+    urre                                      
+    nt                                        
+    requ                                      
+    ests                                      
+    : #2                                      
+    POST                                      
+    /ord                                      
+    er                                        
+    comp                                      
+    uted                                      
+                                              
+    with                                      
+    requ                                      
+    est                                       
+    #3's                                      
+    data                                      
+    inst                                      
+    ead                                       
+    of                                        
+    its                                       
+    own                                       
+
+  causal chain ┈┈┈┈┈┈┈┈┈┈┈┈ innermost first
+    #2 POST /order
+
+  path to the response ┈┈┈ → scheduled  ⇠ 
+awaited  … no link
+   +0.0 ms   #2 arrived                       
+   +3.2 ms → FSREQCALLBACK from loadCart      
+             demo/checkout.js:9               
+   +4.3 ms → 3 internal steps                 
+  +90.5 ms → Timeout paymentConfirmed from    
+             chargePayment demo/checkout.js:18
+  +93.0 ms ↤ res.end()                        
+
+  story of request #2 POST /order ┈┈┈ + other 
+requests' writes to watched variables
+  seq     ms     req     event                
+  145  132.0  │  #2   →  POST /order          
+  184  136.8  │  #2   ✎  currentCart = null → 
+                         {"order":"A-101","ite
+                         ms":[{"sku":"kbd-01",
+                         "pric…               
+                         demo/checkout.js:12:5
+  262  166.7  │  #3   ✎  currentCart =        
+                         {"order":"A-101","ite
+                         ms":[{"sku":"kbd-01",
+                         "pric… →             
+                         {"order":"B-202","ite
+                         ms":[{"sku":"dock-04"
+                         ,"pri…               
+                         demo/checkout.js:12:5
+  266  223.1  │  #2   ◌  currentCart read =   
+                         {"order":"B-202","ite
+                         ms":[{"sku":"dock-04"
+                         ,"pri…               
+                         demo/checkout.js:23:5
+                         7                    
+  267  223.3  │  #2   »  order A-101: charged 
+                         $161                 
+  282  225.5  │  #2   ←  200 POST /order      
+                         93.6ms               

@@ -87,7 +87,7 @@ for (const route of ROUTES) {
   await page.close();
 }
 
-// 4b. the homepage: hero within the viewport, the six commands, the evidence labels, every footer link
+// 4b. the homepage: hero within the viewport, the command showcase, the evidence labels, every footer link
 for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto(ORIGIN + '/');
@@ -103,17 +103,19 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(ORIGIN + '/');
   const tabs = page.locator('#commands [role="tab"]');
-  check((await tabs.count()) === 6, `command showcase lists ${await tabs.count()} commands`);
-  for (let i = 0; i < 6; i++) {
+  const n = await tabs.count();
+  check(n === 8, `command showcase lists ${n} commands`);
+  for (let i = 0; i < n; i++) {
     await tabs.nth(i).click();
     const name = (await tabs.nth(i).locator('.name').textContent()).trim();
     const shown = await page.$$eval('#commands [role="tabpanel"]', (ps) => ps.filter((p) => !p.hidden).map((p) => p.querySelector('.term-title').textContent));
-    check(shown.length === 1 && shown[0].startsWith(name), `selecting "${name}" shows only its terminal: ${shown[0]}`);
+    const [cmd, flag] = name.split(/ (?=-)/); // "rewind why -r" → its terminal runs "rewind why bad -r 2 …"
+    check(shown.length === 1 && shown[0].startsWith(cmd) && (!flag || shown[0].split(' ').includes(flag)), `selecting "${name}" shows only its terminal: ${shown[0]}`);
   }
   await tabs.nth(0).focus();
   await page.keyboard.press('ArrowDown');
   check(await page.evaluate(() => document.activeElement.getAttribute('aria-selected')) === 'true' &&
-    (await page.evaluate(() => document.activeElement.textContent)).includes('rewind runs'), 'ArrowDown moves to and selects the next command');
+    (await page.evaluate(() => document.activeElement.textContent)).includes('rewind why'), 'ArrowDown moves to and selects the next command');
   const cards = await page.$$eval('#features li', (ls) => ls.map((l) => { const c = getComputedStyle(l); return c.backgroundColor === 'rgba(0, 0, 0, 0)' && parseFloat(c.borderRadius) === 0 && parseFloat(c.borderLeftWidth) === 0 && parseFloat(c.borderTopWidth) > 0; }));
   check(cards.length === 3 && cards.every(Boolean), 'features: three open items, a rule above each, no card background, radius or side borders');
   const active = await page.$eval('#commands [aria-selected="true"]', (t) => { const c = getComputedStyle(t); return { side: parseFloat(c.borderLeftWidth), shadow: c.boxShadow }; });

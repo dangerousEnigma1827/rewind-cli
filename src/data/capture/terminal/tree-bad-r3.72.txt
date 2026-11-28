@@ -1,4 +1,4 @@
-  ◂◂ async tree  run c68f09f8 (bad)  · who scheduled whom
+  ◂◂ async tree  run 0837d2eb (bad)  · who scheduled whom
 
   #3 POST /order                                                        
   ├── → POST /order                                                     
@@ -10,8 +10,13 @@
           │   demo/checkout.js:12:5                                     
           └── Timeout paymentConfirmed at demo/checkout.js:18 in        
               chargePayment ✖                                           
+              ├── ◌ currentCart read =                                  
+              │   {"order":"C-303","items":[{"sku":"cable-03","pr…      
+              │   demo/checkout.js:23:57                                
               ├── ✖ TypeError: Cannot read properties of undefined      
               │   (reading 'price')  demo/checkout.js:23                
+              ├── · watched values at error seq 465: currentCart =      
+              │   {"order":"C-303","items":[{"sku":"cable-03","pr…      
               └── ◉ exit 1                                              
 
   1 quiet async resource with no observable effect hidden (--full shows 

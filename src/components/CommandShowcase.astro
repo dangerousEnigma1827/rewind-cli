@@ -1,17 +1,17 @@
 ---
-// Every Rewind command beside its real captured output. A tablist with JavaScript; without it, all six stack.
+// Rewind's analysis commands beside their real captured output. A tablist with JavaScript; without it, all stack.
 import Terminal from './Terminal.astro';
 import { showcase } from '../lib/home';
 const cmds = showcase();
 ---
 <section id="commands" class="showcase" aria-labelledby="commands-title">
   <p class="eyebrow">The CLI</p>
-  <h2 id="commands-title">Six commands, real output</h2>
-  <p class="lede">Each command below shows the output Rewind actually printed for the run on the investigation page.</p>
+  <h2 id="commands-title">The commands, with real output</h2>
+  <p class="lede">Each command below shows the output Rewind actually printed for the run on the investigation page. <code translate="no">rewind runs</code> lists the recordings, and bare <code translate="no">rewind</code> opens the same analysis as an interactive terminal app.</p>
   <div class="grid">
     <div class="list" role="tablist" aria-label="Rewind commands" aria-orientation="vertical">
       {cmds.map((c, i) => (
-        <button type="button" role="tab" id={`cmd-tab-${c.name}`} aria-controls={`cmd-panel-${c.name}`}
+        <button type="button" role="tab" id={`cmd-tab-${c.key}`} aria-controls={`cmd-panel-${c.key}`}
           aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
           <code class="name" translate="no">rewind {c.name}</code>
           <span class="desc">{c.desc}</span>
@@ -20,7 +20,7 @@ const cmds = showcase();
     </div>
     <div class="panels">
       {cmds.map((c, i) => (
-        <div class="panel" role="tabpanel" id={`cmd-panel-${c.name}`} aria-labelledby={`cmd-tab-${c.name}`} data-first={i === 0 ? '' : undefined}>
+        <div class="panel" role="tabpanel" id={`cmd-panel-${c.key}`} aria-labelledby={`cmd-tab-${c.key}`} data-first={i === 0 ? '' : undefined}>
           <p class="pdesc"><code translate="no">rewind {c.name}</code> {c.desc}</p>
           <Terminal command={c.command} ansi={c.ansi} diff={c.diff} />
         </div>

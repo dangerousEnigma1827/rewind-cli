@@ -1,111 +1,117 @@
 {
- "id": "08e3540f",
+ "id": "7efa607a",
  "label": "fixed",
  "status": "ok",
  "exit_code": 0,
  "watch": [
   "currentCart"
  ],
- "event_count": 515,
+ "event_count": 568,
  "story_count": 13,
  "story": [
   4,
-  42,
-  58,
-  137,
-  213,
-  255,
-  268,
-  330,
-  372,
-  384,
-  427,
-  439,
-  514
+  45,
+  62,
+  144,
+  221,
+  263,
+  278,
+  358,
+  400,
+  413,
+  458,
+  471,
+  567
  ],
  "callbacks": [
-  9,
-  20,
-  26,
-  31,
-  53,
-  74,
-  83,
-  100,
-  117,
-  120,
-  125,
-  128,
-  143,
-  166,
-  178,
-  181,
+  11,
+  22,
+  28,
+  33,
+  57,
+  78,
+  87,
+  106,
+  123,
+  126,
+  131,
+  134,
+  150,
+  173,
+  185,
   188,
-  191,
-  197,
-  202,
-  219,
-  242,
-  254,
+  195,
+  198,
+  204,
+  209,
+  227,
+  250,
   262,
-  264,
-  275,
-  286,
-  307,
-  310,
-  313,
-  318,
-  321,
-  336,
-  359,
-  371,
-  378,
-  380,
-  391,
-  402,
-  423,
-  426,
-  433,
-  435,
-  446,
+  271,
+  273,
+  285,
+  288,
+  295,
+  298,
+  304,
+  315,
+  338,
+  341,
+  346,
+  364,
+  387,
+  399,
+  407,
+  409,
+  420,
+  431,
+  454,
   457,
+  465,
+  467,
   478,
-  482,
-  490,
-  492,
-  494,
-  496,
-  501,
-  503,
-  508
+  489,
+  512,
+  516,
+  529,
+  531,
+  533,
+  535,
+  537,
+  543,
+  545,
+  551,
+  557,
+  561
  ],
  "errors": [],
  "events": [
   {
    "seq": 4,
-   "t": 31652.4,
+   "t": 18294.2,
    "kind": "run.start",
    "name": null,
    "aid": null,
    "eid": 1,
    "request": null,
    "data": {
-    "run": "08e3540f",
+    "run": "7efa607a",
     "argv": [
      "demo/traffic.js"
     ],
     "cwd": "…",
     "node": "v24.22.1",
-    "pid": 12744,
+    "pid": 33420,
     "watch": [
      "currentCart"
     ],
+    "reads": true,
     "promise_stacks": true
    }
   },
   {
-   "seq": 7,
-   "t": 55301.0,
+   "seq": 9,
+   "t": 31212.3,
    "kind": "async.init",
    "name": null,
    "aid": 6,
@@ -122,8 +128,8 @@
    "describe": "TCPSERVERWRAP"
   },
   {
-   "seq": 9,
-   "t": 56147.7,
+   "seq": 11,
+   "t": 31865.7,
    "kind": "async.before",
    "name": null,
    "aid": 7,
@@ -140,8 +146,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 20,
-   "t": 94863.9,
+   "seq": 22,
+   "t": 43984.2,
    "kind": "async.before",
    "name": null,
    "aid": 15,
@@ -158,8 +164,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 26,
-   "t": 96519.4,
+   "seq": 28,
+   "t": 44926.9,
    "kind": "async.before",
    "name": null,
    "aid": 14,
@@ -176,21 +182,8 @@
    "describe": "GETADDRINFOREQWRAP"
   },
   {
-   "seq": 30,
-   "t": 97206.6,
-   "kind": "async.init",
-   "name": null,
-   "aid": 21,
-   "eid": 0,
-   "request": null,
-   "data": null,
-   "type": "TCPWRAP",
-   "site": null,
-   "describe": "TCPWRAP"
-  },
-  {
-   "seq": 31,
-   "t": 97240.2,
+   "seq": 33,
+   "t": 45601.8,
    "kind": "async.before",
    "name": null,
    "aid": 6,
@@ -207,8 +200,8 @@
    "describe": "TCPSERVERWRAP"
   },
   {
-   "seq": 32,
-   "t": 97569.9,
+   "seq": 34,
+   "t": 45922.1,
    "kind": "async.init",
    "name": null,
    "aid": 22,
@@ -220,8 +213,8 @@
    "describe": "HTTPINCOMINGMESSAGE"
   },
   {
-   "seq": 40,
-   "t": 100711.8,
+   "seq": 43,
+   "t": 47123.8,
    "kind": "async.init",
    "name": null,
    "aid": 24,
@@ -233,8 +226,8 @@
    "describe": "request #1 GET /health"
   },
   {
-   "seq": 42,
-   "t": 100908.6,
+   "seq": 45,
+   "t": 47200.3,
    "kind": "http.in",
    "name": "GET /health",
    "aid": 24,
@@ -247,8 +240,8 @@
    }
   },
   {
-   "seq": 53,
-   "t": 104636.3,
+   "seq": 57,
+   "t": 48380.2,
    "kind": "async.before",
    "name": null,
    "aid": 26,
@@ -265,8 +258,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 58,
-   "t": 105015.9,
+   "seq": 62,
+   "t": 48657.2,
    "kind": "http.out",
    "name": "404 GET /health",
    "aid": null,
@@ -275,12 +268,12 @@
    "data": {
     "req": 1,
     "status": 404,
-    "ms": 4.3762
+    "ms": 1.5571
    }
   },
   {
-   "seq": 74,
-   "t": 105403.7,
+   "seq": 78,
+   "t": 48975.5,
    "kind": "async.before",
    "name": null,
    "aid": 12,
@@ -297,8 +290,8 @@
    "describe": "TCPWRAP"
   },
   {
-   "seq": 83,
-   "t": 106121.3,
+   "seq": 87,
+   "t": 49478.0,
    "kind": "async.before",
    "name": null,
    "aid": 31,
@@ -315,8 +308,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 100,
-   "t": 108473.8,
+   "seq": 106,
+   "t": 50026.8,
    "kind": "async.before",
    "name": null,
    "aid": 16,
@@ -333,8 +326,8 @@
    "describe": "PROMISE"
   },
   {
-   "seq": 117,
-   "t": 109422.1,
+   "seq": 123,
+   "t": 59426.1,
    "kind": "async.before",
    "name": null,
    "aid": 39,
@@ -351,8 +344,8 @@
    "describe": "Timeout"
   },
   {
-   "seq": 120,
-   "t": 109439.0,
+   "seq": 126,
+   "t": 59449.6,
    "kind": "async.before",
    "name": null,
    "aid": 40,
@@ -369,8 +362,8 @@
    "describe": "PROMISE"
   },
   {
-   "seq": 125,
-   "t": 110159.1,
+   "seq": 131,
+   "t": 60224.7,
    "kind": "async.before",
    "name": null,
    "aid": 40,
@@ -387,8 +380,8 @@
    "describe": "PROMISE"
   },
   {
-   "seq": 128,
-   "t": 110176.4,
+   "seq": 134,
+   "t": 60246.2,
    "kind": "async.before",
    "name": null,
    "aid": 54,
@@ -405,8 +398,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 135,
-   "t": 110556.6,
+   "seq": 142,
+   "t": 60465.5,
    "kind": "async.init",
    "name": null,
    "aid": 58,
@@ -418,8 +411,8 @@
    "describe": "request #2 POST /order"
   },
   {
-   "seq": 137,
-   "t": 110572.3,
+   "seq": 144,
+   "t": 60480.0,
    "kind": "http.in",
    "name": "POST /order",
    "aid": 58,
@@ -432,8 +425,8 @@
    }
   },
   {
-   "seq": 143,
-   "t": 110733.1,
+   "seq": 150,
+   "t": 60613.2,
    "kind": "async.before",
    "name": null,
    "aid": 59,
@@ -450,8 +443,8 @@
    "describe": "TickObject from handleOrder"
   },
   {
-   "seq": 158,
-   "t": 111208.3,
+   "seq": 165,
+   "t": 61054.0,
    "kind": "async.init",
    "name": null,
    "aid": 61,
@@ -468,8 +461,8 @@
    "describe": "FSREQCALLBACK from loadCart"
   },
   {
-   "seq": 166,
-   "t": 115526.1,
+   "seq": 173,
+   "t": 61754.6,
    "kind": "async.before",
    "name": null,
    "aid": 61,
@@ -486,8 +479,8 @@
    "describe": "FSREQCALLBACK from loadCart"
   },
   {
-   "seq": 167,
-   "t": 115625.0,
+   "seq": 174,
+   "t": 61781.9,
    "kind": "async.init",
    "name": null,
    "aid": 63,
@@ -499,8 +492,8 @@
    "describe": "FSREQCALLBACK via loadCart"
   },
   {
-   "seq": 170,
-   "t": 116240.3,
+   "seq": 177,
+   "t": 61995.1,
    "kind": "async.init",
    "name": null,
    "aid": 64,
@@ -512,8 +505,8 @@
    "describe": "FSREQCALLBACK via loadCart"
   },
   {
-   "seq": 173,
-   "t": 116478.0,
+   "seq": 180,
+   "t": 62145.6,
    "kind": "async.init",
    "name": null,
    "aid": 65,
@@ -525,14 +518,16 @@
    "describe": "FSREQCALLBACK via loadCart"
   },
   {
-   "seq": 176,
-   "t": 116837.1,
+   "seq": 183,
+   "t": 62354.3,
    "kind": "async.init",
    "name": "paymentConfirmed",
    "aid": 66,
    "eid": 65,
    "request": 2,
-   "data": null,
+   "data": {
+    "delay": 80
+   },
    "type": "Timeout",
    "site": {
     "fn": "chargePayment",
@@ -543,8 +538,8 @@
    "describe": "Timeout paymentConfirmed from chargePayment"
   },
   {
-   "seq": 178,
-   "t": 165612.5,
+   "seq": 185,
+   "t": 90885.3,
    "kind": "async.before",
    "name": null,
    "aid": 42,
@@ -561,26 +556,8 @@
    "describe": "Timeout"
   },
   {
-   "seq": 181,
-   "t": 165750.1,
-   "kind": "async.before",
-   "name": null,
-   "aid": 43,
-   "eid": 43,
-   "request": null,
-   "data": null,
-   "type": "PROMISE",
-   "site": {
-    "fn": "<anonymous>",
-    "file": "demo/traffic.js",
-    "line": 32,
-    "col": 77
-   },
-   "describe": "PROMISE"
-  },
-  {
    "seq": 188,
-   "t": 167739.6,
+   "t": 90973.9,
    "kind": "async.before",
    "name": null,
    "aid": 43,
@@ -597,8 +574,26 @@
    "describe": "PROMISE"
   },
   {
-   "seq": 191,
-   "t": 167784.8,
+   "seq": 195,
+   "t": 92536.0,
+   "kind": "async.before",
+   "name": null,
+   "aid": 43,
+   "eid": 43,
+   "request": null,
+   "data": null,
+   "type": "PROMISE",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/traffic.js",
+    "line": 32,
+    "col": 77
+   },
+   "describe": "PROMISE"
+  },
+  {
+   "seq": 198,
+   "t": 92582.3,
    "kind": "async.before",
    "name": null,
    "aid": 71,
@@ -615,8 +610,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 197,
-   "t": 168050.1,
+   "seq": 204,
+   "t": 93182.8,
    "kind": "async.before",
    "name": null,
    "aid": 70,
@@ -633,21 +628,8 @@
    "describe": "GETADDRINFOREQWRAP"
   },
   {
-   "seq": 201,
-   "t": 168865.1,
-   "kind": "async.init",
-   "name": null,
-   "aid": 77,
-   "eid": 0,
-   "request": null,
-   "data": null,
-   "type": "TCPWRAP",
-   "site": null,
-   "describe": "TCPWRAP"
-  },
-  {
-   "seq": 202,
-   "t": 168949.7,
+   "seq": 209,
+   "t": 94448.2,
    "kind": "async.before",
    "name": null,
    "aid": 6,
@@ -664,8 +646,8 @@
    "describe": "TCPSERVERWRAP"
   },
   {
-   "seq": 203,
-   "t": 169148.1,
+   "seq": 210,
+   "t": 94794.5,
    "kind": "async.init",
    "name": null,
    "aid": 78,
@@ -677,8 +659,8 @@
    "describe": "HTTPINCOMINGMESSAGE"
   },
   {
-   "seq": 211,
-   "t": 169498.8,
+   "seq": 219,
+   "t": 95492.9,
    "kind": "async.init",
    "name": null,
    "aid": 80,
@@ -690,8 +672,8 @@
    "describe": "request #3 POST /order"
   },
   {
-   "seq": 213,
-   "t": 169517.8,
+   "seq": 221,
+   "t": 95544.9,
    "kind": "http.in",
    "name": "POST /order",
    "aid": 80,
@@ -704,8 +686,8 @@
    }
   },
   {
-   "seq": 219,
-   "t": 169631.6,
+   "seq": 227,
+   "t": 95789.3,
    "kind": "async.before",
    "name": null,
    "aid": 81,
@@ -722,8 +704,8 @@
    "describe": "TickObject from handleOrder"
   },
   {
-   "seq": 234,
-   "t": 169957.1,
+   "seq": 242,
+   "t": 96337.8,
    "kind": "async.init",
    "name": null,
    "aid": 83,
@@ -740,8 +722,8 @@
    "describe": "FSREQCALLBACK from loadCart"
   },
   {
-   "seq": 242,
-   "t": 170907.5,
+   "seq": 250,
+   "t": 98739.5,
    "kind": "async.before",
    "name": null,
    "aid": 83,
@@ -758,8 +740,8 @@
    "describe": "FSREQCALLBACK from loadCart"
   },
   {
-   "seq": 243,
-   "t": 170951.5,
+   "seq": 251,
+   "t": 98811.8,
    "kind": "async.init",
    "name": null,
    "aid": 85,
@@ -771,8 +753,8 @@
    "describe": "FSREQCALLBACK via loadCart"
   },
   {
-   "seq": 246,
-   "t": 171075.9,
+   "seq": 254,
+   "t": 99115.4,
    "kind": "async.init",
    "name": null,
    "aid": 86,
@@ -784,8 +766,8 @@
    "describe": "FSREQCALLBACK via loadCart"
   },
   {
-   "seq": 249,
-   "t": 171159.3,
+   "seq": 257,
+   "t": 99300.6,
    "kind": "async.init",
    "name": null,
    "aid": 87,
@@ -797,14 +779,16 @@
    "describe": "FSREQCALLBACK via loadCart"
   },
   {
-   "seq": 252,
-   "t": 171329.4,
+   "seq": 260,
+   "t": 99640.8,
    "kind": "async.init",
    "name": "paymentConfirmed",
    "aid": 88,
    "eid": 87,
    "request": 3,
-   "data": null,
+   "data": {
+    "delay": 150
+   },
    "type": "Timeout",
    "site": {
     "fn": "chargePayment",
@@ -815,8 +799,8 @@
    "describe": "Timeout paymentConfirmed from chargePayment"
   },
   {
-   "seq": 254,
-   "t": 196703.6,
+   "seq": 262,
+   "t": 152150.9,
    "kind": "async.before",
    "name": null,
    "aid": 66,
@@ -833,8 +817,8 @@
    "describe": "Timeout paymentConfirmed from chargePayment"
   },
   {
-   "seq": 255,
-   "t": 197076.7,
+   "seq": 263,
+   "t": 152674.9,
    "kind": "log",
    "name": "order A-101: charged $128",
    "aid": null,
@@ -845,8 +829,8 @@
    }
   },
   {
-   "seq": 262,
-   "t": 199409.8,
+   "seq": 271,
+   "t": 154503.8,
    "kind": "async.before",
    "name": null,
    "aid": 90,
@@ -863,8 +847,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 264,
-   "t": 199434.6,
+   "seq": 273,
+   "t": 154521.1,
    "kind": "async.before",
    "name": null,
    "aid": 91,
@@ -881,8 +865,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 268,
-   "t": 199786.1,
+   "seq": 278,
+   "t": 154793.7,
    "kind": "http.out",
    "name": "200 POST /order",
    "aid": null,
@@ -891,66 +875,12 @@
    "data": {
     "req": 2,
     "status": 200,
-    "ms": 89.2451
+    "ms": 94.3429
    }
   },
   {
-   "seq": 275,
-   "t": 199884.3,
-   "kind": "async.before",
-   "name": null,
-   "aid": 53,
-   "eid": 53,
-   "request": null,
-   "data": null,
-   "type": "TCPWRAP",
-   "site": {
-    "fn": "<anonymous>",
-    "file": "demo/traffic.js",
-    "line": 18,
-    "col": 22
-   },
-   "describe": "TCPWRAP"
-  },
-  {
-   "seq": 286,
-   "t": 200744.1,
-   "kind": "async.before",
-   "name": null,
-   "aid": 94,
-   "eid": 94,
-   "request": null,
-   "data": null,
-   "type": "TickObject",
-   "site": {
-    "fn": "<anonymous>",
-    "file": "demo/traffic.js",
-    "line": 19,
-    "col": 25
-   },
-   "describe": "TickObject"
-  },
-  {
-   "seq": 307,
-   "t": 201673.4,
-   "kind": "async.before",
-   "name": null,
-   "aid": 48,
-   "eid": 48,
-   "request": null,
-   "data": null,
-   "type": "PROMISE",
-   "site": {
-    "fn": "<anonymous>",
-    "file": "demo/traffic.js",
-    "line": 32,
-    "col": 19
-   },
-   "describe": "PROMISE"
-  },
-  {
-   "seq": 310,
-   "t": 212529.3,
+   "seq": 285,
+   "t": 154861.4,
    "kind": "async.before",
    "name": null,
    "aid": 45,
@@ -967,8 +897,8 @@
    "describe": "Timeout"
   },
   {
-   "seq": 313,
-   "t": 212702.4,
+   "seq": 288,
+   "t": 154946.3,
    "kind": "async.before",
    "name": null,
    "aid": 46,
@@ -985,8 +915,8 @@
    "describe": "PROMISE"
   },
   {
-   "seq": 318,
-   "t": 213931.4,
+   "seq": 295,
+   "t": 156259.2,
    "kind": "async.before",
    "name": null,
    "aid": 46,
@@ -1003,12 +933,12 @@
    "describe": "PROMISE"
   },
   {
-   "seq": 321,
-   "t": 213999.1,
+   "seq": 298,
+   "t": 156309.6,
    "kind": "async.before",
    "name": null,
-   "aid": 103,
-   "eid": 103,
+   "aid": 98,
+   "eid": 98,
    "request": null,
    "data": null,
    "type": "TickObject",
@@ -1021,230 +951,12 @@
    "describe": "TickObject"
   },
   {
-   "seq": 328,
-   "t": 214773.6,
-   "kind": "async.init",
-   "name": null,
-   "aid": 107,
-   "eid": 22,
-   "request": 4,
-   "data": null,
-   "type": "REWIND_REQUEST",
-   "site": null,
-   "describe": "request #4 POST /order"
-  },
-  {
-   "seq": 330,
-   "t": 214827.0,
-   "kind": "http.in",
-   "name": "POST /order",
-   "aid": 107,
-   "eid": 107,
-   "request": 4,
-   "data": {
-    "req": 4,
-    "method": "POST",
-    "url": "/order"
-   }
-  },
-  {
-   "seq": 336,
-   "t": 215085.6,
+   "seq": 304,
+   "t": 156628.7,
    "kind": "async.before",
    "name": null,
-   "aid": 108,
-   "eid": 108,
-   "request": 4,
-   "data": null,
-   "type": "TickObject",
-   "site": {
-    "fn": "handleOrder",
-    "file": "demo/checkout.js",
-    "line": 27,
-    "col": 7
-   },
-   "describe": "TickObject from handleOrder"
-  },
-  {
-   "seq": 351,
-   "t": 215622.3,
-   "kind": "async.init",
-   "name": null,
-   "aid": 110,
-   "eid": 107,
-   "request": 4,
-   "data": null,
-   "type": "FSREQCALLBACK",
-   "site": {
-    "fn": "loadCart",
-    "file": "demo/checkout.js",
-    "line": 8,
-    "col": 6
-   },
-   "describe": "FSREQCALLBACK from loadCart"
-  },
-  {
-   "seq": 359,
-   "t": 217777.6,
-   "kind": "async.before",
-   "name": null,
-   "aid": 110,
-   "eid": 110,
-   "request": 4,
-   "data": null,
-   "type": "FSREQCALLBACK",
-   "site": {
-    "fn": "loadCart",
-    "file": "demo/checkout.js",
-    "line": 8,
-    "col": 6
-   },
-   "describe": "FSREQCALLBACK from loadCart"
-  },
-  {
-   "seq": 360,
-   "t": 217907.2,
-   "kind": "async.init",
-   "name": null,
-   "aid": 112,
-   "eid": 110,
-   "request": 4,
-   "data": null,
-   "type": "FSREQCALLBACK",
-   "site": null,
-   "describe": "FSREQCALLBACK via loadCart"
-  },
-  {
-   "seq": 363,
-   "t": 218193.1,
-   "kind": "async.init",
-   "name": null,
-   "aid": 113,
-   "eid": 112,
-   "request": 4,
-   "data": null,
-   "type": "FSREQCALLBACK",
-   "site": null,
-   "describe": "FSREQCALLBACK via loadCart"
-  },
-  {
-   "seq": 366,
-   "t": 218545.1,
-   "kind": "async.init",
-   "name": null,
-   "aid": 114,
-   "eid": 113,
-   "request": 4,
-   "data": null,
-   "type": "FSREQCALLBACK",
-   "site": null,
-   "describe": "FSREQCALLBACK via loadCart"
-  },
-  {
-   "seq": 369,
-   "t": 219197.4,
-   "kind": "async.init",
-   "name": "paymentConfirmed",
-   "aid": 115,
-   "eid": 114,
-   "request": 4,
-   "data": null,
-   "type": "Timeout",
-   "site": {
-    "fn": "chargePayment",
-    "file": "demo/checkout.js",
-    "line": 16,
-    "col": 3
-   },
-   "describe": "Timeout paymentConfirmed from chargePayment"
-  },
-  {
-   "seq": 371,
-   "t": 243423.4,
-   "kind": "async.before",
-   "name": null,
-   "aid": 115,
-   "eid": 115,
-   "request": 4,
-   "data": null,
-   "type": "Timeout",
-   "site": {
-    "fn": "chargePayment",
-    "file": "demo/checkout.js",
-    "line": 16,
-    "col": 3
-   },
-   "describe": "Timeout paymentConfirmed from chargePayment"
-  },
-  {
-   "seq": 372,
-   "t": 243529.3,
-   "kind": "log",
-   "name": "order C-303: charged $11",
-   "aid": null,
-   "eid": 115,
-   "request": 4,
-   "data": {
-    "level": "log"
-   }
-  },
-  {
-   "seq": 378,
-   "t": 244604.0,
-   "kind": "async.before",
-   "name": null,
-   "aid": 116,
-   "eid": 116,
-   "request": 4,
-   "data": null,
-   "type": "TickObject",
-   "site": {
-    "fn": "<anonymous>",
-    "file": "demo/checkout.js",
-    "line": 33,
-    "col": 17
-   },
-   "describe": "TickObject"
-  },
-  {
-   "seq": 380,
-   "t": 244638.5,
-   "kind": "async.before",
-   "name": null,
-   "aid": 117,
-   "eid": 117,
-   "request": 4,
-   "data": null,
-   "type": "TickObject",
-   "site": {
-    "fn": "<anonymous>",
-    "file": "demo/checkout.js",
-    "line": 34,
-    "col": 13
-   },
-   "describe": "TickObject"
-  },
-  {
-   "seq": 384,
-   "t": 244965.0,
-   "kind": "http.out",
-   "name": "200 POST /order",
-   "aid": null,
-   "eid": 107,
-   "request": 4,
-   "data": {
-    "req": 4,
-    "status": 200,
-    "ms": 30.232
-   }
-  },
-  {
-   "seq": 391,
-   "t": 245096.5,
-   "kind": "async.before",
-   "name": null,
-   "aid": 102,
-   "eid": 102,
+   "aid": 53,
+   "eid": 53,
    "request": null,
    "data": null,
    "type": "TCPWRAP",
@@ -1257,12 +969,12 @@
    "describe": "TCPWRAP"
   },
   {
-   "seq": 402,
-   "t": 245653.7,
+   "seq": 315,
+   "t": 157317.5,
    "kind": "async.before",
    "name": null,
-   "aid": 120,
-   "eid": 120,
+   "aid": 102,
+   "eid": 102,
    "request": null,
    "data": null,
    "type": "TickObject",
@@ -1275,8 +987,331 @@
    "describe": "TickObject"
   },
   {
-   "seq": 423,
-   "t": 246283.7,
+   "seq": 338,
+   "t": 158345.2,
+   "kind": "async.before",
+   "name": null,
+   "aid": 48,
+   "eid": 48,
+   "request": null,
+   "data": null,
+   "type": "PROMISE",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/traffic.js",
+    "line": 32,
+    "col": 19
+   },
+   "describe": "PROMISE"
+  },
+  {
+   "seq": 341,
+   "t": 158450.3,
+   "kind": "async.before",
+   "name": null,
+   "aid": 97,
+   "eid": 97,
+   "request": null,
+   "data": null,
+   "type": "GETADDRINFOREQWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/traffic.js",
+    "line": 18,
+    "col": 22
+   },
+   "describe": "GETADDRINFOREQWRAP"
+  },
+  {
+   "seq": 346,
+   "t": 159533.3,
+   "kind": "async.before",
+   "name": null,
+   "aid": 6,
+   "eid": 6,
+   "request": null,
+   "data": null,
+   "type": "TCPSERVERWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/traffic.js",
+    "line": 26,
+    "col": 31
+   },
+   "describe": "TCPSERVERWRAP"
+  },
+  {
+   "seq": 347,
+   "t": 159812.9,
+   "kind": "async.init",
+   "name": null,
+   "aid": 112,
+   "eid": 6,
+   "request": null,
+   "data": null,
+   "type": "HTTPINCOMINGMESSAGE",
+   "site": null,
+   "describe": "HTTPINCOMINGMESSAGE"
+  },
+  {
+   "seq": 356,
+   "t": 160440.3,
+   "kind": "async.init",
+   "name": null,
+   "aid": 114,
+   "eid": 112,
+   "request": 4,
+   "data": null,
+   "type": "REWIND_REQUEST",
+   "site": null,
+   "describe": "request #4 POST /order"
+  },
+  {
+   "seq": 358,
+   "t": 160492.8,
+   "kind": "http.in",
+   "name": "POST /order",
+   "aid": 114,
+   "eid": 114,
+   "request": 4,
+   "data": {
+    "req": 4,
+    "method": "POST",
+    "url": "/order"
+   }
+  },
+  {
+   "seq": 364,
+   "t": 160694.1,
+   "kind": "async.before",
+   "name": null,
+   "aid": 115,
+   "eid": 115,
+   "request": 4,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "handleOrder",
+    "file": "demo/checkout.js",
+    "line": 27,
+    "col": 7
+   },
+   "describe": "TickObject from handleOrder"
+  },
+  {
+   "seq": 379,
+   "t": 161060.0,
+   "kind": "async.init",
+   "name": null,
+   "aid": 117,
+   "eid": 114,
+   "request": 4,
+   "data": null,
+   "type": "FSREQCALLBACK",
+   "site": {
+    "fn": "loadCart",
+    "file": "demo/checkout.js",
+    "line": 8,
+    "col": 6
+   },
+   "describe": "FSREQCALLBACK from loadCart"
+  },
+  {
+   "seq": 387,
+   "t": 163798.1,
+   "kind": "async.before",
+   "name": null,
+   "aid": 117,
+   "eid": 117,
+   "request": 4,
+   "data": null,
+   "type": "FSREQCALLBACK",
+   "site": {
+    "fn": "loadCart",
+    "file": "demo/checkout.js",
+    "line": 8,
+    "col": 6
+   },
+   "describe": "FSREQCALLBACK from loadCart"
+  },
+  {
+   "seq": 388,
+   "t": 163904.0,
+   "kind": "async.init",
+   "name": null,
+   "aid": 119,
+   "eid": 117,
+   "request": 4,
+   "data": null,
+   "type": "FSREQCALLBACK",
+   "site": null,
+   "describe": "FSREQCALLBACK via loadCart"
+  },
+  {
+   "seq": 391,
+   "t": 164192.4,
+   "kind": "async.init",
+   "name": null,
+   "aid": 120,
+   "eid": 119,
+   "request": 4,
+   "data": null,
+   "type": "FSREQCALLBACK",
+   "site": null,
+   "describe": "FSREQCALLBACK via loadCart"
+  },
+  {
+   "seq": 394,
+   "t": 164385.7,
+   "kind": "async.init",
+   "name": null,
+   "aid": 121,
+   "eid": 120,
+   "request": 4,
+   "data": null,
+   "type": "FSREQCALLBACK",
+   "site": null,
+   "describe": "FSREQCALLBACK via loadCart"
+  },
+  {
+   "seq": 397,
+   "t": 164911.4,
+   "kind": "async.init",
+   "name": "paymentConfirmed",
+   "aid": 122,
+   "eid": 121,
+   "request": 4,
+   "data": {
+    "delay": 10
+   },
+   "type": "Timeout",
+   "site": {
+    "fn": "chargePayment",
+    "file": "demo/checkout.js",
+    "line": 16,
+    "col": 3
+   },
+   "describe": "Timeout paymentConfirmed from chargePayment"
+  },
+  {
+   "seq": 399,
+   "t": 182884.4,
+   "kind": "async.before",
+   "name": null,
+   "aid": 122,
+   "eid": 122,
+   "request": 4,
+   "data": null,
+   "type": "Timeout",
+   "site": {
+    "fn": "chargePayment",
+    "file": "demo/checkout.js",
+    "line": 16,
+    "col": 3
+   },
+   "describe": "Timeout paymentConfirmed from chargePayment"
+  },
+  {
+   "seq": 400,
+   "t": 182949.0,
+   "kind": "log",
+   "name": "order C-303: charged $11",
+   "aid": null,
+   "eid": 122,
+   "request": 4,
+   "data": {
+    "level": "log"
+   }
+  },
+  {
+   "seq": 407,
+   "t": 183438.3,
+   "kind": "async.before",
+   "name": null,
+   "aid": 123,
+   "eid": 123,
+   "request": 4,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/checkout.js",
+    "line": 33,
+    "col": 17
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 409,
+   "t": 183446.8,
+   "kind": "async.before",
+   "name": null,
+   "aid": 124,
+   "eid": 124,
+   "request": 4,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/checkout.js",
+    "line": 34,
+    "col": 13
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 413,
+   "t": 183575.0,
+   "kind": "http.out",
+   "name": "200 POST /order",
+   "aid": null,
+   "eid": 114,
+   "request": 4,
+   "data": {
+    "req": 4,
+    "status": 200,
+    "ms": 23.197
+   }
+  },
+  {
+   "seq": 420,
+   "t": 183605.4,
+   "kind": "async.before",
+   "name": null,
+   "aid": 96,
+   "eid": 96,
+   "request": null,
+   "data": null,
+   "type": "TCPWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/traffic.js",
+    "line": 18,
+    "col": 22
+   },
+   "describe": "TCPWRAP"
+  },
+  {
+   "seq": 431,
+   "t": 183809.8,
+   "kind": "async.before",
+   "name": null,
+   "aid": 127,
+   "eid": 127,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/traffic.js",
+    "line": 19,
+    "col": 25
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 454,
+   "t": 183988.6,
    "kind": "async.before",
    "name": null,
    "aid": 50,
@@ -1293,8 +1328,8 @@
    "describe": "PROMISE"
   },
   {
-   "seq": 426,
-   "t": 321413.0,
+   "seq": 457,
+   "t": 260380.9,
    "kind": "async.before",
    "name": null,
    "aid": 88,
@@ -1311,8 +1346,8 @@
    "describe": "Timeout paymentConfirmed from chargePayment"
   },
   {
-   "seq": 427,
-   "t": 321477.3,
+   "seq": 458,
+   "t": 260441.0,
    "kind": "log",
    "name": "order B-202: charged $186",
    "aid": null,
@@ -1323,12 +1358,12 @@
    }
   },
   {
-   "seq": 433,
-   "t": 322865.6,
+   "seq": 465,
+   "t": 260975.7,
    "kind": "async.before",
    "name": null,
-   "aid": 127,
-   "eid": 127,
+   "aid": 134,
+   "eid": 134,
    "request": 3,
    "data": null,
    "type": "TickObject",
@@ -1341,12 +1376,12 @@
    "describe": "TickObject"
   },
   {
-   "seq": 435,
-   "t": 322887.7,
+   "seq": 467,
+   "t": 260980.8,
    "kind": "async.before",
    "name": null,
-   "aid": 128,
-   "eid": 128,
+   "aid": 135,
+   "eid": 135,
    "request": 3,
    "data": null,
    "type": "TickObject",
@@ -1359,8 +1394,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 439,
-   "t": 323255.9,
+   "seq": 471,
+   "t": 261053.0,
    "kind": "http.out",
    "name": "200 POST /order",
    "aid": null,
@@ -1369,12 +1404,12 @@
    "data": {
     "req": 3,
     "status": 200,
-    "ms": 153.7767
+    "ms": 165.6137
    }
   },
   {
-   "seq": 446,
-   "t": 323368.1,
+   "seq": 478,
+   "t": 261082.7,
    "kind": "async.before",
    "name": null,
    "aid": 69,
@@ -1391,12 +1426,12 @@
    "describe": "TCPWRAP"
   },
   {
-   "seq": 457,
-   "t": 323974.6,
+   "seq": 489,
+   "t": 261245.7,
    "kind": "async.before",
    "name": null,
-   "aid": 131,
-   "eid": 131,
+   "aid": 138,
+   "eid": 138,
    "request": null,
    "data": null,
    "type": "TickObject",
@@ -1409,8 +1444,8 @@
    "describe": "TickObject"
   },
   {
-   "seq": 478,
-   "t": 324616.6,
+   "seq": 512,
+   "t": 261476.0,
    "kind": "async.before",
    "name": null,
    "aid": 49,
@@ -1427,8 +1462,8 @@
    "describe": "PROMISE"
   },
   {
-   "seq": 482,
-   "t": 324633.9,
+   "seq": 516,
+   "t": 261487.2,
    "kind": "async.before",
    "name": null,
    "aid": 51,
@@ -1445,12 +1480,12 @@
    "describe": "PROMISE"
   },
   {
-   "seq": 490,
-   "t": 326850.3,
+   "seq": 529,
+   "t": 263554.4,
    "kind": "async.before",
    "name": null,
-   "aid": 139,
-   "eid": 139,
+   "aid": 146,
+   "eid": 146,
    "request": null,
    "data": null,
    "type": "TickObject",
@@ -1463,12 +1498,12 @@
    "describe": "TickObject"
   },
   {
-   "seq": 492,
-   "t": 326857.8,
+   "seq": 531,
+   "t": 263571.6,
    "kind": "async.before",
    "name": null,
-   "aid": 140,
-   "eid": 140,
+   "aid": 147,
+   "eid": 147,
    "request": null,
    "data": null,
    "type": "TickObject",
@@ -1481,12 +1516,12 @@
    "describe": "TickObject"
   },
   {
-   "seq": 494,
-   "t": 326866.6,
+   "seq": 533,
+   "t": 263589.8,
    "kind": "async.before",
    "name": null,
-   "aid": 141,
-   "eid": 141,
+   "aid": 148,
+   "eid": 148,
    "request": null,
    "data": null,
    "type": "TickObject",
@@ -1499,8 +1534,26 @@
    "describe": "TickObject"
   },
   {
-   "seq": 496,
-   "t": 326929.9,
+   "seq": 535,
+   "t": 263598.4,
+   "kind": "async.before",
+   "name": null,
+   "aid": 149,
+   "eid": 149,
+   "request": null,
+   "data": null,
+   "type": "TickObject",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/traffic.js",
+    "line": 34,
+    "col": 10
+   },
+   "describe": "TickObject"
+  },
+  {
+   "seq": 537,
+   "t": 263722.8,
    "kind": "async.before",
    "name": null,
    "aid": 69,
@@ -1517,8 +1570,8 @@
    "describe": "TCPWRAP"
   },
   {
-   "seq": 501,
-   "t": 327192.2,
+   "seq": 543,
+   "t": 264109.7,
    "kind": "async.before",
    "name": null,
    "aid": 69,
@@ -1535,12 +1588,12 @@
    "describe": "TCPWRAP"
   },
   {
-   "seq": 503,
-   "t": 327360.8,
+   "seq": 545,
+   "t": 264315.4,
    "kind": "async.before",
    "name": null,
-   "aid": 102,
-   "eid": 102,
+   "aid": 96,
+   "eid": 96,
    "request": null,
    "data": null,
    "type": "TCPWRAP",
@@ -1553,12 +1606,12 @@
    "describe": "TCPWRAP"
   },
   {
-   "seq": 508,
-   "t": 327563.6,
+   "seq": 551,
+   "t": 264576.7,
    "kind": "async.before",
    "name": null,
-   "aid": 102,
-   "eid": 102,
+   "aid": 53,
+   "eid": 53,
    "request": null,
    "data": null,
    "type": "TCPWRAP",
@@ -1571,8 +1624,44 @@
    "describe": "TCPWRAP"
   },
   {
-   "seq": 514,
-   "t": 327854.6,
+   "seq": 557,
+   "t": 264786.6,
+   "kind": "async.before",
+   "name": null,
+   "aid": 53,
+   "eid": 53,
+   "request": null,
+   "data": null,
+   "type": "TCPWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/traffic.js",
+    "line": 18,
+    "col": 22
+   },
+   "describe": "TCPWRAP"
+  },
+  {
+   "seq": 561,
+   "t": 264940.7,
+   "kind": "async.before",
+   "name": null,
+   "aid": 96,
+   "eid": 96,
+   "request": null,
+   "data": null,
+   "type": "TCPWRAP",
+   "site": {
+    "fn": "<anonymous>",
+    "file": "demo/traffic.js",
+    "line": 18,
+    "col": 22
+   },
+   "describe": "TCPWRAP"
+  },
+  {
+   "seq": 567,
+   "t": 265246.6,
    "kind": "run.end",
    "name": null,
    "aid": null,
@@ -1581,6 +1670,7 @@
    "data": {
     "code": 0,
     "mutations": {},
+    "reads": {},
     "ast_loaded": true
    }
   }
@@ -1591,14 +1681,14 @@
    "name": "GET /health",
    "anchor": 24,
    "in": {
-    "seq": 42,
-    "t": 100908.6
+    "seq": 45,
+    "t": 47200.3
    },
    "out": {
-    "seq": 58,
-    "t": 105015.9,
+    "seq": 62,
+    "t": 48657.2,
     "status": 404,
-    "ms": 4.3762
+    "ms": 1.5571
    }
   },
   {
@@ -1606,14 +1696,14 @@
    "name": "POST /order",
    "anchor": 58,
    "in": {
-    "seq": 137,
-    "t": 110572.3
+    "seq": 144,
+    "t": 60480.0
    },
    "out": {
-    "seq": 268,
-    "t": 199786.1,
+    "seq": 278,
+    "t": 154793.7,
     "status": 200,
-    "ms": 89.2451
+    "ms": 94.3429
    }
   },
   {
@@ -1621,29 +1711,29 @@
    "name": "POST /order",
    "anchor": 80,
    "in": {
-    "seq": 213,
-    "t": 169517.8
+    "seq": 221,
+    "t": 95544.9
    },
    "out": {
-    "seq": 439,
-    "t": 323255.9,
+    "seq": 471,
+    "t": 261053.0,
     "status": 200,
-    "ms": 153.7767
+    "ms": 165.6137
    }
   },
   {
    "id": 4,
    "name": "POST /order",
-   "anchor": 107,
+   "anchor": 114,
    "in": {
-    "seq": 330,
-    "t": 214827.0
+    "seq": 358,
+    "t": 160492.8
    },
    "out": {
-    "seq": 384,
-    "t": 244965.0,
+    "seq": 413,
+    "t": 183575.0,
     "status": 200,
-    "ms": 30.232
+    "ms": 23.197
    }
   }
  ],

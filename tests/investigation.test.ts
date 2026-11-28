@@ -55,7 +55,9 @@ describe('steps', () => {
     expect(why.lanes).toEqual([3]);
     expect(bad.events[why.seq!].request).toBe(4); // the #4 write
     expect(seq.lanes).toEqual([2]);
-    expect(bad.events[seq.seq!].request).toBe(3); // the #3 write
+    expect(bad.events[seq.seq!].kind).toBe('read'); // step 5 focuses #2's recorded read of the cart
+    expect(bad.events[seq.seq!].request).toBe(2);
+    expect(s[4].views.on.terminals.map((t) => t.view)).toEqual(['why-bad-seq', 'why-bad-r2']);
     expect(s[5].views.off!.focus).toEqual({ lanes: [3], seq: null });
   });
 });

@@ -1,13 +1,13 @@
 {
- "run": "c68f09f8",
- "target": 449,
+ "run": "0837d2eb",
+ "target": 465,
  "request": 3,
  "findings": [
   {
    "level": "observed",
    "text": "TypeError: Cannot read properties of undefined (reading 'price')  (uncaught exception)",
    "evidence": [
-    449
+    465
    ],
    "run": null
   },
@@ -15,7 +15,7 @@
    "level": "observed",
    "text": "thrown in applyDiscount at demo/checkout.js:23",
    "evidence": [
-    449
+    465
    ],
    "run": null
   },
@@ -23,8 +23,8 @@
    "level": "observed",
    "text": "ran inside the callback of Timeout paymentConfirmed from chargePayment, created at demo/checkout.js:18",
    "evidence": [
-    255,
-    449
+    263,
+    465
    ],
    "run": null
   },
@@ -32,9 +32,9 @@
    "level": "derived",
    "text": "causal chain: Timeout paymentConfirmed from chargePayment (demo/checkout.js:18) ← FSREQCALLBACK from loadCart (demo/checkout.js:9) ← request #3 POST /order",
    "evidence": [
-    255,
-    236,
-    213
+    263,
+    244,
+    221
    ],
    "run": null
   },
@@ -42,27 +42,29 @@
    "level": "derived",
    "text": "belongs to request #3 POST /order: its async ancestry reaches that request's handler",
    "evidence": [
-    215
+    223
    ],
    "run": null
   },
   {
    "level": "derived",
-   "text": "request #2 POST /order was active while #3 POST /order was in flight (logged, responded)",
+   "text": "request #2 POST /order was active while #3 POST /order was in flight (logged, read state, responded)",
    "evidence": [
-    260,
-    274
+    266,
+    267,
+    282
    ],
    "run": null
   },
   {
    "level": "derived",
-   "text": "request #4 POST /order was active while #3 POST /order was in flight (arrived, logged, responded, wrote state)",
+   "text": "request #4 POST /order was active while #3 POST /order was in flight (arrived, logged, read state, responded, wrote state)",
    "evidence": [
-    351,
-    390,
-    394,
-    406
+    362,
+    401,
+    405,
+    406,
+    419
    ],
    "run": null
   },
@@ -70,7 +72,15 @@
    "level": "derived",
    "text": "the failing line reads watched variable `currentCart`:  for (let i = 0; i < order.items.length; i++) total += currentCart.items[i].price;",
    "evidence": [
-    449
+    465
+   ],
+   "run": null
+  },
+  {
+   "level": "observed",
+   "text": "request #3 POST /order read `currentCart` at demo/checkout.js:23:57 (seq 464), value {\"order\":\"C-303\",\"items\":[{\"sku\":\"cable-03\",\"price\":12}]}",
+   "evidence": [
+    464
    ],
    "run": null
   },
@@ -78,7 +88,7 @@
    "level": "observed",
    "text": "last write to `currentCart` before this point: `currentCart` = at demo/checkout.js:12:5, new value {\"order\":\"C-303\",\"items\":[{\"sku\":\"cable-03\",\"price\":12}]}",
    "evidence": [
-    390
+    401
    ],
    "run": null
   },
@@ -86,17 +96,27 @@
    "level": "derived",
    "text": "that write was made by request #4 POST /order",
    "evidence": [
-    390
+    401
    ],
    "run": null
   },
   {
    "level": "derived",
-   "text": "#3 POST /order set `currentCart` itself (seq 254); request #4 overwrote it (seq 390) before this point (seq 449)",
+   "text": "#3 POST /order set `currentCart` itself (seq 262); request #4 overwrote it (seq 401) before this point (seq 465)",
    "evidence": [
-    254,
-    390,
-    449
+    262,
+    401,
+    465
+   ],
+   "run": null
+  },
+  {
+   "level": "derived",
+   "text": "#3 POST /order read `currentCart` (seq 464) after request #4's write (seq 401), with no write of its own in between: by the recorded writes, it read request #4's value",
+   "evidence": [
+    262,
+    401,
+    464
    ],
    "run": null
   },
@@ -104,16 +124,25 @@
    "level": "inferred",
    "text": "likely root cause: a race on shared module-level state. Another request overwrote it between this request's own write and its read, so this request computed with another request's data. Fix: keep this state per request instead of in a module-level variable.",
    "evidence": [
-    254,
-    390,
-    449
+    262,
+    401,
+    464,
+    465
+   ],
+   "run": null
+  },
+  {
+   "level": "observed",
+   "text": "`currentCart` when the error was thrown: {\"order\":\"C-303\",\"items\":[{\"sku\":\"cable-03\",\"price\":12}]}",
+   "evidence": [
+    466
    ],
    "run": null
   }
  ],
  "chain": [
   {
-   "seq": 255,
+   "seq": 263,
    "aid": 88,
    "type": "Timeout",
    "name": "paymentConfirmed",
@@ -127,7 +156,7 @@
    "request": null
   },
   {
-   "seq": 236,
+   "seq": 244,
    "aid": 83,
    "type": "FSREQCALLBACK",
    "name": null,
@@ -141,7 +170,7 @@
    "request": null
   },
   {
-   "seq": 213,
+   "seq": 221,
    "aid": 80,
    "type": "REWIND_REQUEST",
    "name": null,
@@ -151,9 +180,10 @@
   }
  ],
  "branch": [
-  215,
-  254,
-  449
+  223,
+  262,
+  464,
+  465
  ],
  "provenance": {
   "findings[].level": "copied from Finding.level",

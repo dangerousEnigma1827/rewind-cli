@@ -1,35 +1,43 @@
-  ◂◂ why  run c68f09f8 (bad)  · error 1 of 1
+  ◂◂ why  run 0837d2eb (bad)  · error 1 of 1
 
   ✖ TypeError  Cannot read properties of undefined (reading 'price')
     demo/checkout.js:23  in applyDiscount
       23 │ for (let i = 0; i < order.items.length; i++) total += currentCart.items[i].price;
 
   findings ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ ● observed  ◆ derived  ? inferred
-  ● TypeError: Cannot read properties of undefined (reading 'price')  (uncaught                        seq 449
+  ● TypeError: Cannot read properties of undefined (reading 'price')  (uncaught                        seq 465
     exception)                                                                                                
-  ● thrown in applyDiscount at demo/checkout.js:23                                                     seq 449
-  ● ran inside the callback of Timeout paymentConfirmed from chargePayment, created at            seq 255, 449
-    demo/checkout.js:18                                                                                       
-  ◆ causal chain: Timeout paymentConfirmed from chargePayment (demo/checkout.js:18) ←        seq 255, 236, 213
-    FSREQCALLBACK from loadCart (demo/checkout.js:9) ← request #3 POST /order                                 
-  ◆ belongs to request #3 POST /order: its async ancestry reaches that request's                       seq 215
+  ● thrown in applyDiscount at demo/checkout.js:23                                                     seq 465
+  ● ran inside the callback of Timeout paymentConfirmed from chargePayment,                       seq 263, 465
+    created at demo/checkout.js:18                                                                            
+  ◆ causal chain: Timeout paymentConfirmed from chargePayment                                seq 263, 244, 221
+    (demo/checkout.js:18) ← FSREQCALLBACK from loadCart (demo/checkout.js:9) ←                                
+    request #3 POST /order                                                                                    
+  ◆ belongs to request #3 POST /order: its async ancestry reaches that request's                       seq 223
     handler                                                                                                   
-  ◆ request #2 POST /order was active while #3 POST /order was in flight (logged,                 seq 260, 274
-    responded)                                                                                                
-  ◆ request #4 POST /order was active while #3 POST /order was in flight (arrived,      seq 351, 390, 394, 406
-    logged, responded, wrote state)                                                                           
-  ◆ the failing line reads watched variable `currentCart`:  for (let i = 0; i <                        seq 449
+  ◆ request #2 POST /order was active while #3 POST /order was in flight (logged,            seq 266, 267, 282
+    read state, responded)                                                                                    
+  ◆ request #4 POST /order was active while #3 POST /order was in flight (arrived, seq 362, 401, 405, 406, 419
+    logged, read state, responded, wrote state)                                                               
+  ◆ the failing line reads watched variable `currentCart`:  for (let i = 0; i <                        seq 465
     order.items.length; i++) total += currentCart.items[i].price;                                             
-  ● last write to `currentCart` before this point: `currentCart` = at                                  seq 390
+  ● request #3 POST /order read `currentCart` at demo/checkout.js:23:57 (seq 464),                     seq 464
+    value {"order":"C-303","items":[{"sku":"cable-03","price":12}]}                                           
+  ● last write to `currentCart` before this point: `currentCart` = at                                  seq 401
     demo/checkout.js:12:5, new value                                                                          
     {"order":"C-303","items":[{"sku":"cable-03","price":12}]}                                                 
-  ◆ that write was made by request #4 POST /order                                                      seq 390
-  ◆ #3 POST /order set `currentCart` itself (seq 254); request #4 overwrote it (seq          seq 254, 390, 449
-    390) before this point (seq 449)                                                                          
-  ? likely root cause: a race on shared module-level state. Another request overwrote        seq 254, 390, 449
-    it between this request's own write and its read, so this request computed with                           
-    another request's data. Fix: keep this state per request instead of in a                                  
-    module-level variable.                                                                                    
+  ◆ that write was made by request #4 POST /order                                                      seq 401
+  ◆ #3 POST /order set `currentCart` itself (seq 262); request #4 overwrote it               seq 262, 401, 465
+    (seq 401) before this point (seq 465)                                                                     
+  ◆ #3 POST /order read `currentCart` (seq 464) after request #4's write (seq                seq 262, 401, 464
+    401), with no write of its own in between: by the recorded writes, it read                                
+    request #4's value                                                                                        
+  ? likely root cause: a race on shared module-level state. Another request             seq 262, 401, 464, 465
+    overwrote it between this request's own write and its read, so this request                               
+    computed with another request's data. Fix: keep this state per request instead                            
+    of in a module-level variable.                                                                            
+  ● `currentCart` when the error was thrown:                                                           seq 466
+    {"order":"C-303","items":[{"sku":"cable-03","price":12}]}                                                 
 
   causal chain ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ innermost first
     Timeout paymentConfirmed  scheduled in chargePayment demo/checkout.js:18
@@ -38,9 +46,11 @@
 
   story of request #3 POST /order ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ + other requests' writes to watched variables
   seq     ms     req     event                                                                                
-  215  107.1  │  #3   →  POST /order                                                                          
-  254  109.3  │  #3   ✎  currentCart = {"order":"A-101","items":[{"sku":"kbd-01","pric… →                     
+  223  164.1  │  #3   →  POST /order                                                                          
+  262  166.7  │  #3   ✎  currentCart = {"order":"A-101","items":[{"sku":"kbd-01","pric… →                     
                          {"order":"B-202","items":[{"sku":"dock-04","pri…  demo/checkout.js:12:5              
-  390  171.0  │  #4   ✎  currentCart = {"order":"B-202","items":[{"sku":"dock-04","pri… →                     
+  401  233.2  │  #4   ✎  currentCart = {"order":"B-202","items":[{"sku":"dock-04","pri… →                     
                          {"order":"C-303","items":[{"sku":"cable-03","pr…  demo/checkout.js:12:5              
-  449  275.3  ┃  #3   ✖  TypeError: Cannot read properties of undefined (reading 'price')  demo/checkout.js:23
+  464  331.9  │  #3   ◌  currentCart read = {"order":"C-303","items":[{"sku":"cable-03","pr…                  
+                         demo/checkout.js:23:57                                                               
+  465  333.0  ┃  #3   ✖  TypeError: Cannot read properties of undefined (reading 'price')  demo/checkout.js:23

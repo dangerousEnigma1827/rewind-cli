@@ -8,9 +8,16 @@ const browser = await engine.launch(process.env.CHANNEL ? { channel: process.env
 let failed = 0;
 const check = (ok, msg) => { console.log(ok ? 'PASS' : 'FAIL', msg); if (!ok) failed++; };
 
-// every visible interactive target in the island: ≥ 44×44 and ≥ 8px from every other one
+// every visible interactive target in the island: ≥ 44×44 and ≥ 8px from every other one. A target scrolled out of
+// its terminal's fixed-height body is clipped there and cannot be tapped, so it is not a neighbour of anything.
 const targets = (page) => page.$$eval('.inv button, .inv a', (els) => els
   .filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')
+  .filter((e) => {
+    const box = e.closest('.term-body pre');
+    if (!box) return true;
+    const r = e.getBoundingClientRect(), b = box.getBoundingClientRect();
+    return r.bottom > b.top && r.top < b.bottom && r.right > b.left && r.left < b.right;
+  })
   .map((e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: e.offsetWidth, h: e.offsetHeight, // layout size: ignores the :active press scale
  t: (e.getAttribute('aria-label') || e.textContent).trim().slice(0, 40), bar: !!e.closest('.step-nav.bar') }; }));
 function spacing(ts) {

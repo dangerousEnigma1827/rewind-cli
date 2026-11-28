@@ -4,9 +4,10 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DIR, captures, json, labels, manifest, read, runs } from './capture';
 
-// recorder/recorder.js event kinds at the captured sha (plan §2.3). There is no read event.
-const KINDS = ['run.start', 'run.end', 'run.signal', 'async.init', 'async.before', 'async.after', 'async.resolve', 'log',
-  'http.in', 'http.out', 'error.uncaught', 'error.logged', 'mutation', 'mutation.capped', 'instrument'];
+// recorder/recorder.js event kinds at the captured sha: docs/ARCHITECTURE.md's event schema (checked below).
+const KINDS = ['run.start', 'run.end', 'run.signal', 'async.init', 'async.before', 'async.after', 'async.resolve', 'async.cancel',
+  'log', 'http.in', 'http.end', 'http.out', 'http.abort', 'error.uncaught', 'error.logged', 'mutation', 'mutation.capped',
+  'read', 'read.capped', 'instrument', 'source', 'snapshot'];
 const LEVELS = ['observed', 'derived', 'inferred'];
 
 describe('schema', () => {
@@ -15,7 +16,7 @@ describe('schema', () => {
     expect(manifest.rewind.sha).toMatch(/^[0-9a-f]{40}$/);
     expect(manifest.rewind.short).toBe(manifest.rewind.sha.slice(0, 7));
     expect(manifest.widths).toEqual([110, 72, 46]);
-    expect(labels).toEqual(['bad', 'nowatch', 'good', 'fixed']);
+    expect(labels).toEqual(['bad', 'nowatch', 'good', 'fixed', 'shared']);
     expect(manifest.pytest).toMatch(/^\d+ passed$/);
     expect(Number.isNaN(Date.parse(manifest.captured_at))).toBe(false);
   });
@@ -34,12 +35,19 @@ describe('schema', () => {
     for (const s of [...r.story, ...r.callbacks, ...r.errors]) expect(seqs).toContain(s);
   });
 
-  it.each(['why-bad', 'why-bad-seq', 'why-nowatch', 'diff-good-bad'])('findings/%s.json', (f) => {
+  it.each(['why-bad', 'why-bad-seq', 'why-nowatch', 'why-bad-r2', 'why-shared', 'diff-good-bad'])('findings/%s.json', (f) => {
     for (const x of json(`findings/${f}.json`).findings) {
       expect(LEVELS).toContain(x.level);
       expect(typeof x.text).toBe('string');
       expect(Array.isArray(x.evidence)).toBe(true);
     }
+  });
+});
+
+describe('event kinds', () => {
+  it('are exactly the kinds docs/ARCHITECTURE.md lists for the recorder', () => {
+    const row = read('source/ARCHITECTURE.md').split('\n').find((l) => l.startsWith('| `kind` |'))!;
+    expect([...row.matchAll(/`([a-z.]+)`/g)].map((m) => m[1]).filter((k) => k !== 'kind').sort()).toEqual([...KINDS].sort());
   });
 });
 
@@ -90,15 +98,33 @@ describe('(g) ids, labels and counts agree with the manifest', () => {
     }
   });
   it('findings belong to the run they claim', () => {
-    for (const [f, l] of [['why-bad', 'bad'], ['why-bad-seq', 'bad'], ['why-nowatch', 'nowatch']])
+    for (const [f, l] of [['why-bad', 'bad'], ['why-bad-seq', 'bad'], ['why-nowatch', 'nowatch'], ['why-bad-r2', 'bad'], ['why-shared', 'shared']])
       expect(json(`findings/${f}.json`).run).toBe(manifest.runs[l].id);
     expect(json('findings/why-bad-seq.json').target).toBe(manifest.a101_log_seq);
   });
 });
 
-describe('(h) reads are never events', () => {
-  it.each(labels)('%s has no read event', (l) => {
-    expect(runs[l].events.some((e: any) => /read/i.test(e.kind))).toBe(false);
+describe('(h) reads are events only for watched variables', () => {
+  const reads = (l: string) => runs[l].events.filter((e: any) => e.kind === 'read');
+  it.each(['bad', 'good'])('%s (watched) records reads of currentCart only', (l) => {
+    expect(reads(l).length).toBeGreaterThan(0);
+    for (const e of reads(l)) expect(e.name).toBe('currentCart');
+  });
+  it.each(['nowatch', 'shared'])('%s (no --watch) has no read event', (l) => expect(reads(l)).toEqual([]));
+  it('fixed (watched, but fix.patch deletes currentCart) has no read event', () => {
+    expect(read('source/fix.patch')).toMatch(/^-let currentCart = null;/m);
+    expect(reads('fixed')).toEqual([]);
+  });
+  it('the bad run: the read at checkout.js:23 by the crashing request returned the cart written last, by another request', () => {
+    const why = json('findings/why-bad.json');
+    const obs = why.findings.find((f: any) => f.level === 'observed' && / read `currentCart` at /.test(f.text));
+    const read_ = runs.bad.events.find((e: any) => e.seq === obs.evidence[0]);
+    expect(read_.kind).toBe('read');
+    expect(read_.request).toBe(why.request);
+    expect(read_.data.loc).toMatch(/^demo\/checkout\.js:23:/);
+    const before = runs.bad.mutations.filter((m: any) => m.seq < read_.seq).at(-1);
+    expect(before.writer).not.toBe(why.request);
+    expect(read_.data.value).toBe(before.after);
   });
 });
 

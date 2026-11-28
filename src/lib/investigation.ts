@@ -8,6 +8,7 @@ import fixed from '../data/capture/runs/fixed.json';
 import whyBad from '../data/capture/findings/why-bad.json';
 import whySeq from '../data/capture/findings/why-bad-seq.json';
 import whyNowatch from '../data/capture/findings/why-nowatch.json';
+import whyR2 from '../data/capture/findings/why-bad-r2.json';
 import traffic from '../data/capture/source/traffic.js?raw';
 import prices from '../data/capture/source/prices.json';
 
@@ -23,18 +24,18 @@ export const WIDTHS = manifest.widths as [number, number, number];
 interface RawEvent { seq: number; t: number; kind: string; name: string | null; request: number | null; data: any; site?: any; describe?: string }
 interface RawRun { id: string; label: string; watch: string[]; events: RawEvent[]; story: number[]; requests: any[]; mutations: any[] }
 
-export const GLYPH: Record<string, string> = { 'http.in': '→', 'http.out': '←', log: '»', mutation: '✎', 'error.uncaught': '✖', 'error.logged': '✖', 'run.end': '◉', 'run.start': '◉', instrument: '⚙', 'async.before': '▸', 'async.init': '·' };
+export const GLYPH: Record<string, string> = { 'http.in': '→', 'http.out': '←', log: '»', mutation: '✎', 'error.uncaught': '✖', 'error.logged': '✖', read: '◌', 'run.end': '◉', 'run.start': '◉', instrument: '⚙', 'async.before': '▸', 'async.init': '·' };
 
 /** One event as EventDetail shows it. All fields are recorded (●) except `request` (◆ derived). */
 export interface EventInfo {
   seq: number; ms: number; kind: string; glyph: string; request: number | null; text: string;
-  loc?: string; before?: string; after?: string; describe?: string;
+  loc?: string; before?: string; after?: string; value?: string; describe?: string;
 }
 export interface Marker extends EventInfo { label: string }
 export interface Lane { id: number; name: string; inMs: number; endMs: number; end: 'out' | 'error' | 'open'; markers: Marker[] }
 /** Who holds `currentCart` between consecutive writes: derived by the site (◆ site) from observed writes. */
 export interface Holder { seq: number; fromMs: number; toMs: number; owner: string; writer: number | null }
-/** Moments of use: observed log/crash events. Reads are not recorded. */
+/** Moments of use: observed log/crash events. (Watched reads are lane markers of their own.) */
 export interface Tick { seq: number; ms: number; request: number | null; text: string; kind: 'log' | 'error' }
 export interface RunModel {
   label: Label; id: string; watch: string[]; startMs: number; endMs: number;
@@ -49,6 +50,7 @@ function info(e: RawEvent): EventInfo {
   const d = e.data ?? {};
   const base = { seq: e.seq, ms: ms(e.t), kind: e.kind, glyph: GLYPH[e.kind] ?? '·', request: e.request, describe: e.describe };
   if (e.kind === 'mutation') return { ...base, text: `${e.name}${d.path ?? ''} ${d.op}`, loc: d.loc, before: d.before, after: d.after };
+  if (e.kind === 'read') return { ...base, text: `${e.name} read`, loc: d.loc, value: d.value };
   if (e.kind === 'http.out') return { ...base, text: `${d.status} ${e.name}  ${d.ms.toFixed(1)}ms` };
   if (e.kind.startsWith('error.')) return { ...base, text: `${d.error ?? 'Error'}: ${e.name}`, loc: e.site ? `${e.site.file}:${e.site.line}` : undefined };
   if (e.kind === 'run.end') return { ...base, text: `exit ${d.code}` };
@@ -61,6 +63,7 @@ const VERB: Record<string, (i: EventInfo) => string> = {
   'http.out': (i) => `responded ${i.text.split('  ')[0]}`,
   log: (i) => `logged “${i.text}”`,
   mutation: (i) => `wrote ${i.text.split(' ')[0]}`,
+  read: (i) => `read ${i.text.split(' ')[0]}`,
   'error.uncaught': (i) => `threw ${i.text}`,
   'error.logged': (i) => `logged error ${i.text}`,
 };
@@ -143,7 +146,26 @@ function term(view: string): TermBlock {
 const lastWrite = (f: { findings: { level: string; text: string; evidence: number[] }[] }) =>
   f.findings.find((x) => x.level === 'observed' && x.text.startsWith('last write'))?.evidence[0] ?? null;
 
+type Findings = { findings: { level: string; text: string; evidence: number[] }[] };
+const finding = (f: Findings, level: string, re: RegExp) => f.findings.find((x) => x.level === level && re.test(x.text));
+const short = (loc: string) => loc.replace(/^demo\//, '');
+
+/** Step 5's facts, each parsed from a captured finding: ● the read, ◆ whose value it was, ● who called res.end(). */
+export function overcharge() {
+  const read = finding(whySeq, 'observed', / read `currentCart` at /)!;
+  const other = finding(whySeq, 'derived', /it read request #\d+'s value$/)!;
+  const end = finding(whyR2, 'observed', /^res\.end\(\) was called in /)!;
+  const gap = finding(whyR2, 'derived', /^most of the time \(/);
+  const [, endIn, endAt] = /^res\.end\(\) was called in (.+?) at (\S+)$/.exec(end.text)!;
+  return {
+    request: whySeq.request!, readSeq: read.evidence[0], readAt: short(/ at (\S+?):\d+ \(seq/.exec(read.text)![1]),
+    from: Number(/it read request #(\d+)'s value$/.exec(other.text)![1]), inferred: !!finding(whySeq, 'inferred', /race/),
+    endSeq: end.evidence[0], endFn: endIn.split(' ')[1], endAt: short(endAt), gap: gap ? /^most of the time \(([^)]+)\)/.exec(gap.text)![1] : null,
+  };
+}
+
 export function steps(): Step[] {
+  const o = overcharge();
   const a101 = runModel('bad').events[manifest.a101_log_seq];
   const one = (terminals: string[], run: Label | null, mode: StepView['mode'], focus: Focus = { lanes: null, seq: null }) =>
     ({ on: { terminals: terminals.map(term), run, mode, focus } });
@@ -152,7 +174,7 @@ export function steps(): Step[] {
     { n: 2, key: 'record', title: 'Record the same run', sentence: 'The same program under the recorder, preloaded with --require: no change to the app. Same crash, now recorded.', views: one(['record-bad'], 'bad', 'lanes') },
     { n: 3, key: 'why', title: 'Ask why it crashed', sentence: 'Every finding is graded: ● observed, ◆ derived, ? inferred, with the event seqs that back it.', views: one(['why-bad'], 'bad', 'lanes', { lanes: [whyBad.request!], seq: lastWrite(whyBad) }) },
     { n: 4, key: 'timeline', title: 'Read the interleaving', sentence: `The story in seq order: the “${a101.text}” line belongs to request #${a101.request}.`, views: one(['timeline-bad'], 'bad', 'lanes') },
-    { n: 5, key: 'why-seq', title: 'Explain the silent overcharge', sentence: `Any event can be explained, not only errors. For request #${whySeq.request}’s log line, Rewind derives who overwrote the cart first, and says reads are not recorded, so it is not proven.`, views: one(['why-bad-seq'], 'bad', 'lanes', { lanes: [whySeq.request!], seq: lastWrite(whySeq) }) },
+    { n: 5, key: 'why-seq', title: 'Explain the silent overcharge', sentence: `Any event can be explained, not only errors. For request #${o.request}’s log line, Rewind cites its recorded read of the cart at ${o.readAt} and derives that the value read was request #${o.from}’s. That this caused the wrong total stays ${o.inferred ? 'inferred' : 'unexplained'}. Then why -r ${o.request} traces the response: res.end() was called in the ${o.endFn} timer at ${o.endAt}${o.gap ? `, and most of the time (${o.gap}) passed before that timer ran` : ''}.`, views: one(['why-bad-seq', 'why-bad-r2'], 'bad', 'lanes', { lanes: [o.request], seq: o.readSeq }) },
     {
       n: 6, key: 'nowatch', title: 'Without --watch', sentence: 'Recorded without watching the variable, Rewind claims no write. It points at the module-level name on the failing line and suggests --watch.',
       views: {

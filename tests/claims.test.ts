@@ -11,7 +11,9 @@ const FORBIDDEN: [RegExp, string][] = [
   [/captures? every|records? every (call|value|function)/i, '"captures every call or value"'],
   [/any (framework|node(\.js)? app)/i, '"any framework / any Node app"'],
   [/low overhead|negligible|zero overhead/i, 'unqualified "low overhead"'],
-  [/\b(records?|recorded|observes?|observed|captures?|captured) (the |a |every )?reads?\b/i, 'claiming recorded reads'],
+  // Watched reads are recorded (F11); claiming that every read is recorded is not allowed.
+  [/\b(records?|recorded|observes?|captures?|captured) (every|all) (variable )?reads?\b|\bevery (variable )?read\b/i, 'claiming every read is recorded'],
+  [/(?<!whether )\b(promise|it|settlement) (was |were )?(resolved|fulfilled|rejected)\b/i, 'a promise outcome (a settlement records none; "whether it fulfilled" is the negation)'],
 ];
 
 // Authored text the site shows, gathered from where it is defined. `notCaptured` is a list of negations and is
@@ -20,10 +22,11 @@ const authored = [
   ...steps().flatMap((s) => [s.title, s.sentence]),
   ...d.pipeline.flatMap((p) => [p.title, p.body]),
   ...d.experiments.flatMap((e) => [e.q, e.verdict, e.figure]),
+  ...d.causalExperiments.flatMap((e) => [e.q, e.verdict, e.figure]),
   ...d.approaches.flatMap((a) => [a.name, a.cost, a.verdict]),
   ...d.bugs.flatMap((b) => [b.title, b.found, b.fix]),
-  ...d.captures.map((c) => c.text), ...d.untested.map((c) => c.text), d.overhead.text,
-  ...d.install.map((i) => i.note),
+  ...d.captures.map((c) => c.text), ...d.untested.map((c) => c.text), d.overhead.text, d.endOverhead.text,
+  ...d.install.map((i) => i.note), ...d.tour.map((t) => t.note),
 ];
 
 describe('§9.3 forbidden claims', () => {
@@ -45,7 +48,15 @@ describe('§9.3 forbidden claims', () => {
     expect(cleaned).not.toMatch(re);
   });
 
-  it('the "does not capture" list says reads are never recorded', () => {
-    expect(d.notCaptured.some((c) => /reads?.*never recorded/i.test(c.text))).toBe(true);
+  it('the "does not capture" list names the reads Rewind does not see: unwatched, aliased, uninstrumented', () => {
+    const reads = d.notCaptured.find((c) => /^Reads of variables/.test(c.text))!.text;
+    for (const re of [/not watched with --watch/, /alias/, /node_modules/, /ES modules/]) expect(reads).toMatch(re);
+  });
+
+  it('step 5 keeps the race inferred: a recorded read and a derived value, never proof', () => {
+    const s = steps().find((x) => x.key === 'why-seq')!.sentence;
+    expect(s).toMatch(/recorded read/);
+    expect(s).toMatch(/derives/);
+    expect(s).toMatch(/stays inferred/);
   });
 });

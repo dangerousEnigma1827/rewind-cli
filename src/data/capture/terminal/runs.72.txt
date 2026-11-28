@@ -1,8 +1,9 @@
-  ◂◂ runs  4 runs  · newest first
+  ◂◂ runs  5 runs  · newest first
      .rewind
 
-  run         label     status      even…    errors    ex…    when      
-  08e3540f    fixed     ● ok          515         0      0    1s ago    
-  472d0408    good      ● ok          444         0      0    2s ago    
-  8532372a    nowat…    ✖ failed      425         1      1    2s ago    
-  c68f09f8    bad       ✖ failed      451         1      1    3s ago    
+  run       label    status    errors                                   
+  cc95f983  shared   ● ok           0                                   
+  7efa607a  fixed    ● ok           0                                   
+  2314f1ff  good     ● ok           0                                   
+  3ca3413d  nowatch  ✖ failed       1                                   
+  0837d2eb  bad      ✖ failed       1                                   

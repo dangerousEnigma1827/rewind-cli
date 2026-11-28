@@ -1,0 +1,14 @@
+  ◂◂ pending  run 0837d2eb (bad)  · 1 request without a response · 7 unfinished operations
+
+  findings ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈ ● observed  ◆ derived  ? inferred
+  ● recording complete: the program exited with code 1 after an uncaught error (seq 465)                      
+  ◆ 4 requests: 3 completed, 0 failed (5xx), 0 cancelled by the client, 1 without a response                  
+  ◆ request #3 POST /order arrived (seq 223) but no response was recorded: the process exited after an        
+    uncaught error                                                                                            
+  ◆ outside any request: PROMISE created at demo/traffic.js:26 never settled when the recording ended         
+  ◆ outside any request: PROMISE created at demo/traffic.js:32 never settled when the recording ended (×4)    
+  ◆ outside any request: PROMISE from send created at demo/traffic.js:16 never settled when the recording     
+    ended                                                                                                     
+  ◆ outside any request: Timeout onStreamTimeout created at demo/traffic.js:18 was not due yet (5000 ms timer)
+    when the recording ended                                                                                  
+  ◆ not listed: 1 unfinished operation under requests that already responded or were cancelled                

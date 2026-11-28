@@ -1,6 +1,7 @@
 // Values for the static sections (M4/M5), all read from the capture artifacts.
 import manifest from '../data/capture/manifest.json';
 import whyBad from '../data/capture/findings/why-bad.json';
+import whyShared from '../data/capture/findings/why-shared.json';
 import { renderSpans, type TermLine } from './terminal';
 import { charged, orders, runModel, WIDTHS } from './investigation';
 
@@ -43,5 +44,30 @@ export function victims() {
   };
 }
 
-export const runIds = Object.entries(manifest.runs).map(([l, r]) => `${(r as { id: string }).id} (${l})`);
+// ---- causal reconstruction (docs) ---------------------------------------------------------------------
+
+/** The two links of the shared-promise capture (`why shared --seq <handler /b log>`), each parsed from a finding:
+ *  ◆ created by (which request the callback belongs to), ◆ waited on, ● settled by, ? the dependency. */
+export function sharedPromise() {
+  const f = (level: string, re: RegExp) => {
+    const x = whyShared.findings.find((y) => y.level === level && re.test(y.text));
+    if (!x) throw new Error(`why-shared: no ${level} finding ${re}`);
+    return { ...x, m: re.exec(x.text)! };
+  };
+  const own = f('derived', /^belongs to request #(\d+) (\S+ \S+):/);
+  const created = f('derived', /^it continues a promise that request #(\d+) (\S+ \S+)'s code created/);
+  const settled = f('observed', /^the promise created at (\S+) settled at seq (\d+) inside (.+) \(\S+\)$/);
+  const waited = f('derived', /resumed ([\d.]+) ms later$/);
+  const settler = f('derived', /^the settling callback belongs to request #(\d+) (\S+ \S+):/);
+  const inferred = f('inferred', /shared in-flight work/);
+  const hop = whyShared.chain[0];
+  return {
+    awaitAt: `${hop.site!.file}:${hop.site!.line}`, seq: whyShared.target,
+    own: { id: Number(own.m[1]), name: own.m[2] }, creator: { id: Number(created.m[1]), name: created.m[2] },
+    promiseAt: settled.m[1], settledSeq: Number(settled.m[2]), settledIn: settled.m[3], waitedMs: waited.m[1],
+    settler: { id: Number(settler.m[1]), name: settler.m[2] }, inference: inferred.text, attribution: created.text,
+  };
+}
+
+export const runIds =Object.entries(manifest.runs).map(([l, r]) => `${(r as { id: string }).id} (${l})`);
 export const capturedOn = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(manifest.captured_at));

@@ -1,21 +1,29 @@
-  ◂◂ timeline  run c68f09f8 (bad)  · 7 events shown of 451 recorded
+  ◂◂ timeline  run 0837d2eb (bad)  · 9 events shown of 468 recorded
 
   seq     ms     req     event                               context    
-  215  107.1  │  #3   →  POST /order                                    
-  221  107.2  │  #3   ▸  TickObject from handleOrder fired              
+  223  164.1  │  #3   →  POST /order                                    
+  229  164.4  │  #3   ▸  TickObject from handleOrder fired              
                          · scheduled at demo/checkout.js:29             
-  244  108.9  │  #3   ▸  FSREQCALLBACK from loadCart fired              
+  252  165.9  │  #3   ▸  FSREQCALLBACK from loadCart fired              
                          · scheduled at demo/checkout.js:9              
-  254  109.3  │  #3   ✎  currentCart =                       in FSREQCA…
+  262  166.7  │  #3   ✎  currentCart =                       in FSREQCA…
                          {"order":"A-101","items":[{"sku":"             
                          kbd-01","pric… →                               
                          {"order":"B-202","items":[{"sku":"             
                          dock-04","pri…                                 
                          demo/checkout.js:12:5                          
-  448  274.2  │  #3   ▸  Timeout paymentConfirmed from                  
+  463  331.9  │  #3   ▸  Timeout paymentConfirmed from                  
                          chargePayment fired · scheduled at             
                          demo/checkout.js:18                            
-  449  275.3  ┃  #3   ✖  TypeError: Cannot read properties   in Timeout…
+  464  331.9  │  #3   ◌  currentCart read =                  in Timeout…
+                         {"order":"C-303","items":[{"sku":"             
+                         cable-03","pr…                                 
+                         demo/checkout.js:23:57                         
+  465  333.0  ┃  #3   ✖  TypeError: Cannot read properties   in Timeout…
                          of undefined (reading 'price')                 
                          demo/checkout.js:23                            
-  450  275.7  │  ··   ◉  exit 1                                         
+  466  333.4  │  #3   ·  watched values at error seq 465:    in Timeout…
+                         currentCart =                                  
+                         {"order":"C-303","items":[{"sku":"             
+                         cable-03","pr…                                 
+  467  333.7  │  ··   ◉  exit 1                                         

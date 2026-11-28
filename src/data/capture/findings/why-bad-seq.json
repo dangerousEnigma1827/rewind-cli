@@ -1,13 +1,13 @@
 {
- "run": "c68f09f8",
- "target": 260,
+ "run": "0837d2eb",
+ "target": 267,
  "request": 2,
  "findings": [
   {
    "level": "observed",
    "text": "log: order A-101: charged $161",
    "evidence": [
-    260
+    267
    ],
    "run": null
   },
@@ -15,8 +15,8 @@
    "level": "observed",
    "text": "ran inside the callback of Timeout paymentConfirmed from chargePayment, created at demo/checkout.js:18",
    "evidence": [
-    178,
-    260
+    185,
+    267
    ],
    "run": null
   },
@@ -24,9 +24,9 @@
    "level": "derived",
    "text": "causal chain: Timeout paymentConfirmed from chargePayment (demo/checkout.js:18) ← FSREQCALLBACK from loadCart (demo/checkout.js:9) ← request #2 POST /order",
    "evidence": [
-    178,
-    159,
-    136
+    185,
+    166,
+    143
    ],
    "run": null
   },
@@ -34,7 +34,7 @@
    "level": "derived",
    "text": "belongs to request #2 POST /order: its async ancestry reaches that request's handler",
    "evidence": [
-    138
+    145
    ],
    "run": null
   },
@@ -42,8 +42,16 @@
    "level": "derived",
    "text": "request #3 POST /order was active while #2 POST /order was in flight (arrived, wrote state)",
    "evidence": [
-    215,
-    254
+    223,
+    262
+   ],
+   "run": null
+  },
+  {
+   "level": "observed",
+   "text": "request #2 POST /order read `currentCart` at demo/checkout.js:23:57 (seq 266), value {\"order\":\"B-202\",\"items\":[{\"sku\":\"dock-04\",\"price\":149},{\"sku\":\"cable-03\",\"price\":12},{\"sku\":\"mat-05\",\"price\":25}]}",
+   "evidence": [
+    266
    ],
    "run": null
   },
@@ -51,7 +59,7 @@
    "level": "observed",
    "text": "last write to `currentCart` before this point: `currentCart` = at demo/checkout.js:12:5, new value {\"order\":\"B-202\",\"items\":[{\"sku\":\"dock-04\",\"price\":149},{\"sku\":\"cable-03\",\"price\":12},{\"sku\":\"mat-05\",\"price\":25}]}",
    "evidence": [
-    254
+    262
    ],
    "run": null
   },
@@ -59,34 +67,45 @@
    "level": "derived",
    "text": "that write was made by request #3 POST /order",
    "evidence": [
-    254
+    262
    ],
    "run": null
   },
   {
    "level": "derived",
-   "text": "#2 POST /order set `currentCart` itself (seq 177); request #3 overwrote it (seq 254) before this point (seq 260)",
+   "text": "#2 POST /order set `currentCart` itself (seq 184); request #3 overwrote it (seq 262) before this point (seq 267)",
    "evidence": [
-    177,
-    254,
-    260
+    184,
+    262,
+    267
+   ],
+   "run": null
+  },
+  {
+   "level": "derived",
+   "text": "#2 POST /order read `currentCart` (seq 266) after request #3's write (seq 262), with no write of its own in between: by the recorded writes, it read request #3's value",
+   "evidence": [
+    184,
+    262,
+    266
    ],
    "run": null
   },
   {
    "level": "inferred",
-   "text": "if #2 POST /order read `currentCart` after seq 254, it got request #3's data, not its own: a likely race between concurrent requests. (Reads are not recorded, so this is not proven.)",
+   "text": "likely a race between concurrent requests: #2 POST /order computed with request #3's data instead of its own",
    "evidence": [
-    177,
-    254,
-    260
+    184,
+    262,
+    266,
+    267
    ],
    "run": null
   }
  ],
  "chain": [
   {
-   "seq": 178,
+   "seq": 185,
    "aid": 66,
    "type": "Timeout",
    "name": "paymentConfirmed",
@@ -100,7 +119,7 @@
    "request": null
   },
   {
-   "seq": 159,
+   "seq": 166,
    "aid": 61,
    "type": "FSREQCALLBACK",
    "name": null,
@@ -114,7 +133,7 @@
    "request": null
   },
   {
-   "seq": 136,
+   "seq": 143,
    "aid": 58,
    "type": "REWIND_REQUEST",
    "name": null,
@@ -124,9 +143,10 @@
   }
  ],
  "branch": [
-  138,
-  177,
-  260
+  145,
+  184,
+  266,
+  267
  ],
  "provenance": {
   "findings[].level": "copied from Finding.level",

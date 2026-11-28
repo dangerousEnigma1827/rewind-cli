@@ -1,9 +1,11 @@
 ---
-// §4.1 #5: the experiments behind the design, bugs found and fixed, and the test count. Plain text.
+// §4.1 #5: the experiments behind the design (E0–E7, then S1–S4 for causal reconstruction), bugs found and fixed,
+// and the test count. Plain text.
 import manifest from '../data/capture/manifest.json';
-import { experiments, experimentsStatus, approaches, bugs } from '../lib/depth';
+import { experiments, experimentsStatus, approaches, bugs, causalExperiments, causalStatus, causalStatusFirst } from '../lib/depth';
 import { blob, short } from '../lib/site';
 const status = /\*\*(.*?)\*\*/.exec(experimentsStatus.quote)![1];
+const causalFirst = /\*\*Status: (.*?)\*\*/.exec(causalStatusFirst.quote)![1];
 ---
 <p class="status"><b>{status}</b> <span class="src">spikes/RESULTS.md, verbatim</span></p>
 <div class="scroll">
@@ -25,6 +27,19 @@ const status = /\*\*(.*?)\*\*/.exec(experimentsStatus.quote)![1];
 </div>
 <p class="note">RESULTS.md also calls request #3’s overwrite of <code>currentCart</code> an observed fact. The shipped engine is stricter and labels the writer ◆ derived: the write is recorded, its request is computed from async ancestry. This site follows the engine.</p>
 
+<h3>S1–S4: causal reconstruction, tested before it was built</h3>
+<p class="status"><b>{causalFirst}</b> <span class="src">spikes/causal/RESULTS.md, verbatim; re-run after the change: “{causalStatus.quote.replace(/`/g, '')}”</span></p>
+<p class="note">Each fixture is a small program recorded with the production recorder. These results describe those fixtures on Node 24 and Windows, not a guarantee for every program. The ambiguous check and the limit are the two things Rewind does not claim: a promise’s outcome, and a synchronous hand-off between requests.</p>
+<div class="scroll">
+  <table>
+    <caption class="visually-hidden">Causal reconstruction experiments S1 to S4: question, verdict, figure</caption>
+    <thead><tr><th scope="col">exp.</th><th scope="col">question</th><th scope="col">verdict</th><th scope="col">what it found</th></tr></thead>
+    <tbody>{causalExperiments.map((e) => (
+      <tr><th scope="row" class="mono">{e.id}</th><td data-label="question">{e.q}</td><td data-label="verdict" class="mono v">{e.verdict}</td><td data-label="what it found">{e.figure}</td></tr>
+    ))}</tbody>
+  </table>
+</div>
+
 <h3>Found and fixed while building</h3>
 <ul class="bugs">
   {bugs.map((b) => (
@@ -36,7 +51,7 @@ const status = /\*\*(.*?)\*\*/.exec(experimentsStatus.quote)![1];
 </ul>
 
 <p class="tests"><b class="num">{manifest.pytest}</b> — Rewind’s own suite (<code>pytest -q</code>) at rewind@{short}, run during the capture; most tests run real node processes end to end.</p>
-<p class="prov">Sources at rewind@{short}: <a href={blob('spikes/RESULTS.md')}>spikes/RESULTS.md</a> · <a href={blob('docs/handover/ENGINEERING_LOG.md')}>docs/handover/ENGINEERING_LOG.md</a> · every figure on this section appears verbatim in them (checked by a test)</p>
+<p class="prov">Sources at rewind@{short}: <a href={blob('spikes/RESULTS.md')}>spikes/RESULTS.md</a> · <a href={blob('spikes/causal/RESULTS.md')}>spikes/causal/RESULTS.md</a> · <a href={blob('docs/handover/ENGINEERING_LOG.md')}>docs/handover/ENGINEERING_LOG.md</a> · every figure on this section appears verbatim in them (checked by a test)</p>
 
 <style>
   h3 { margin: 2.5rem 0 0.75rem; font-size: 1.125rem; }

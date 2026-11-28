@@ -22,10 +22,11 @@ from git blobs (`git show <sha>:demo/...`) into a temp workdir, and the fixed co
 | `terminal/<view>.<w>.txt` | the same render pass without styles (Rich `export_text`) | observed |
 | `terminal/plain-node.txt` | `node demo/traffic.js` stdout+stderr, in order, without Rewind | observed |
 | `runs/<label>.json` | events, requests, mutations of one run | per field, below |
-| `findings/why-*.json` | `investigate()` findings, causal chain, branch | `level` copied from `Finding.level` |
+| `findings/why-*.json` | `investigate()` findings, causal chain, branch (`why-bad-r2`: target is request #2's `http.out`) | `level` copied from `Finding.level` |
 | `findings/diff-good-bad.json` | `diff()` tokens, opcodes, findings | derived (Rewind) |
 | `findings/tree-bad*.json` | `build_tree()` for the whole run and for request #3 | derived (Rewind) |
-| `source/checkout.js`, `prices.json`, `fix.patch`, `traffic.js`, `RESULTS.md`, `README.md`, `ARCHITECTURE.md`, `FEATURES_AND_LIMITATIONS.md`, `ENGINEERING_LOG.md` | verbatim from git at the sha (basename only) | authored by Rewind's author |
+| `source/checkout.js`, `prices.json`, `fix.patch`, `traffic.js`, `RESULTS.md`, `README.md`, `ARCHITECTURE.md`, `FEATURES_AND_LIMITATIONS.md`, `ENGINEERING_LOG.md`, `TESTING_AND_VERIFICATION.md`, `shared_inflight.js`, `_serve.js` | verbatim from git at the sha (basename only) | authored by Rewind's author |
+| `source/CAUSAL_RESULTS.md` | `spikes/causal/RESULTS.md` verbatim (renamed: the basename clashes) | authored by Rewind's author |
 | `source/checkout.instrumented.js` | `recorder/instrument.js:instrument(src, file, ['currentCart']).code` | observed (tool output) |
 | `source/render.json` | `render.PALETTE`, `LETTERS`, `TAGLINE`, `WORDMARK`, `WORDMARK_TIGHT` | verbatim |
 | `source/repo-files.json` | `git ls-tree -r --name-only <sha>`, for file chips | observed |
@@ -33,7 +34,10 @@ from git blobs (`git show <sha>:demo/...`) into a temp workdir, and the fixed co
 ### Views (`manifest.views`)
 `record-{bad,nowatch,good,fixed}`, `why-bad` (`--evidence`), `why-bad-seq` (`--seq` = the A-101 log, looked up, see
 `manifest.a101_log_seq`), `why-nowatch`, `timeline-bad`, `timeline-bad-r3` (`-r 3 -c`), `tree-bad`, `tree-bad-r3`,
-`diff-good-bad` (`--evidence`), `runs`, `why-fixed`. Each has `command` and `runs`, the labels whose seqs it shows.
+`diff-good-bad` (`--evidence`), `runs`, `why-fixed`, `why-bad-r2` (`-r 2 --evidence`, request #2's response origin),
+`pending-bad`, `at-bad` (at the A-101 log seq), `record-shared` and `why-shared` (`--seq` = request /b's log, see
+`manifest.shared_b_log_seq`). `shared` is Rewind's own `tests/fixtures/shared_inflight.js` (a promise two requests
+share), copied from git and recorded without `--watch`; the Phantom Discount demo shares no promise. Each has `command` and `runs`, the labels whose seqs it shows.
 For the diff, index 0 is A and 1 is B. Widths are 110, 72 and 46. Each is a real Rich render at that console width, not a re-wrap.
 
 - `record-*`: Rewind's `recording` line, then the child's output, then the summary. That is the order a terminal shows.
@@ -50,7 +54,9 @@ For the diff, index 0 is A and 1 is B. Widths are 110, 72 and 46. Each is a real
   - derived: `request` (`Run.request_of`, the same rule as `render.timeline`) and `describe` (`Run.describe`).
 - `requests[]`: `in` and `out` are observed; pairing them into one request is derived.
 - `mutations[]`: `loc path op before after seq t` are observed. `writer` is derived. Previews are ≤ 200 chars, as recorded.
-- There is no `read` kind. Rewind never records reads.
+- `read` events exist only for `--watch` variables in instrumented code (`data.loc`, `data.value`); runs without
+  `--watch` (`nowatch`, `shared`) have none. Every seq a single-run view prints (an `http.end` or `async.resolve` cited by
+  `why -r` or a promise wait) is exported too.
 
 ### Privacy normalisation
 Only absolute path prefixes are changed: the temp workdirs become `…`, keeping the separator that follows

@@ -1,0 +1,4 @@
+  ◂◂ recording cc95f983  node fixtures/shared_inflight.js
+handler /a 10
+handler /b 10
+  ● recorded run cc95f983 shared  246 events · no errors · exit 0 · ok  0.2s

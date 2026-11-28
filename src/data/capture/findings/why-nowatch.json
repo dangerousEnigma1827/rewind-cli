@@ -1,13 +1,13 @@
 {
- "run": "8532372a",
- "target": 423,
+ "run": "3ca3413d",
+ "target": 440,
  "request": 3,
  "findings": [
   {
    "level": "observed",
    "text": "TypeError: Cannot read properties of undefined (reading 'price')  (uncaught exception)",
    "evidence": [
-    423
+    440
    ],
    "run": null
   },
@@ -15,7 +15,7 @@
    "level": "observed",
    "text": "thrown in applyDiscount at demo/checkout.js:23",
    "evidence": [
-    423
+    440
    ],
    "run": null
   },
@@ -23,8 +23,8 @@
    "level": "observed",
    "text": "ran inside the callback of Timeout paymentConfirmed from chargePayment, created at demo/checkout.js:18",
    "evidence": [
-    248,
-    423
+    256,
+    440
    ],
    "run": null
   },
@@ -32,9 +32,9 @@
    "level": "derived",
    "text": "causal chain: Timeout paymentConfirmed from chargePayment (demo/checkout.js:18) ← FSREQCALLBACK from loadCart (demo/checkout.js:9) ← request #3 POST /order",
    "evidence": [
-    248,
-    230,
-    207
+    256,
+    238,
+    215
    ],
    "run": null
   },
@@ -42,7 +42,7 @@
    "level": "derived",
    "text": "belongs to request #3 POST /order: its async ancestry reaches that request's handler",
    "evidence": [
-    209
+    217
    ],
    "run": null
   },
@@ -50,8 +50,8 @@
    "level": "derived",
    "text": "request #2 POST /order was active while #3 POST /order was in flight (logged, responded)",
    "evidence": [
-    251,
-    264
+    259,
+    274
    ],
    "run": null
   },
@@ -59,9 +59,9 @@
    "level": "derived",
    "text": "request #4 POST /order was active while #3 POST /order was in flight (arrived, logged, responded)",
    "evidence": [
-    326,
-    368,
-    380
+    339,
+    381,
+    395
    ],
    "run": null
   },
@@ -69,7 +69,7 @@
    "level": "derived",
    "text": "the failing line uses module-level binding(s) `currentCart`, shared by every request:  for (let i = 0; i < order.items.length; i++) total += currentCart.items[i].price;",
    "evidence": [
-    423
+    440
    ],
    "run": null
   },
@@ -77,14 +77,14 @@
    "level": "inferred",
    "text": "shared state suspected, but writes were not recorded. Re-record with `--watch currentCart` to confirm who changed it.",
    "evidence": [
-    423
+    440
    ],
    "run": null
   }
  ],
  "chain": [
   {
-   "seq": 248,
+   "seq": 256,
    "aid": 86,
    "type": "Timeout",
    "name": "paymentConfirmed",
@@ -98,7 +98,7 @@
    "request": null
   },
   {
-   "seq": 230,
+   "seq": 238,
    "aid": 81,
    "type": "FSREQCALLBACK",
    "name": null,
@@ -112,7 +112,7 @@
    "request": null
   },
   {
-   "seq": 207,
+   "seq": 215,
    "aid": 78,
    "type": "REWIND_REQUEST",
    "name": null,
@@ -122,8 +122,8 @@
   }
  ],
  "branch": [
-  209,
-  423
+  217,
+  440
  ],
  "provenance": {
   "findings[].level": "copied from Finding.level",

@@ -1,30 +1,30 @@
-  ◂◂ diff  A run 472d0408 (good)  ·  B run 
-c68f09f8 (bad)
+  ◂◂ diff  A run 2314f1ff (good)  ·  B run 
+0837d2eb (bad)
 
   findings ┈┈┈ ● observed  ◆ derived  ? 
 inferred
   ◆ 14 of 21 (A) / 20 (B) normalised          
     steps line up                             
-  ◆ identical up to and including:   A seq 156
+  ◆ identical up to and including:   A seq 163
     #2 ✎ currentCart = @                      
     demo/checkout.js:12:5                     
-  ● next, A does: #2 ▸ Timeout       A seq 159
+  ● next, A does: #2 ▸ Timeout       A seq 166
     paymentConfirmed from                     
     chargePayment @                           
     demo/checkout.js:18                       
-  ● next, B does: #3 http.in POST    B seq 215
+  ● next, B does: #3 http.in POST    B seq 223
     /order                                    
-  ◆ that step also happens in A, but A seq 224
+  ◆ that step also happens in A, but A seq 237
     3 step(s) later: the                      
     interleaving changed, not the             
     code path                                 
   ◆ 3 step(s) occur in both runs at           
     different positions (reordered)           
-  ◆ 4 step(s) only in A, e.g. #2 log A seq 160
+  ◆ 4 step(s) only in A, e.g. #2 log A seq 168
     order A-101: charged $128                 
-  ◆ 3 step(s) only in B, e.g. #2 log B seq 260
+  ◆ 3 step(s) only in B, e.g. #2 log B seq 267
     order A-101: charged $161                 
-  ? run B fails and A does not. The  B seq 449
+  ? run B fails and A does not. The  B seq 465
     first divergence above is the             
     earliest observable point where           
     they part ways; it is the place           
@@ -35,27 +35,27 @@ inferred
   aligned steps ┈┈┈ - only in A   + only in B 
 seq from A, or B on + lines
     ·····  3 identical steps
-      146  #2 ▸ FSREQCALLBACK from loadCart @…
-      156  #2 ✎ currentCart = @ demo/checkout…
+      153  #2 ▸ FSREQCALLBACK from loadCart @…
+      163  #2 ✎ currentCart = @ demo/checkout…
     ▼ first divergence ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
-  -   159  #2 ▸ Timeout paymentConfirmed from…
-  -   160  #2 log order A-101: charged $128
-  -   173  #2 http.out 200 POST /order
-      224  #3 http.in POST /order
-      253  #3 ▸ FSREQCALLBACK from loadCart @…
-      263  #3 ✎ currentCart = @ demo/checkout…
-  -   268  #3 ▸ Timeout paymentConfirmed from…
-  -   269  #3 log order B-202: charged $186
-  -   282  #3 http.out 200 POST /order
-  +   259  #2 ▸ Timeout paymentConfirmed from…
-  +   260  #2 log order A-101: charged $161
-  +   274  #2 http.out 200 POST /order
-      333  #4 http.in POST /order
-      362  #4 ▸ FSREQCALLBACK from loadCart @…
+  -   166  #2 ▸ Timeout paymentConfirmed from…
+  -   168  #2 log order A-101: charged $128
+  -   183  #2 http.out 200 POST /order
+      237  #3 http.in POST /order
+      266  #3 ▸ FSREQCALLBACK from loadCart @…
+      276  #3 ✎ currentCart = @ demo/checkout…
+  -   281  #3 ▸ Timeout paymentConfirmed from…
+  -   283  #3 log order B-202: charged $186
+  -   298  #3 http.out 200 POST /order
+  +   265  #2 ▸ Timeout paymentConfirmed from…
+  +   267  #2 log order A-101: charged $161
+  +   282  #2 http.out 200 POST /order
+      352  #4 http.in POST /order
+      381  #4 ▸ FSREQCALLBACK from loadCart @…
     ·····  2 identical steps
-      376  #4 log order C-303: charged $11
-      388  #4 http.out 200 POST /order
-  -   443  run.end exit 0
-  +   448  #3 ▸ Timeout paymentConfirmed from…
-  +   449  #3 error.uncaught Cannot read prop…
-  +   450  run.end exit 1
+      396  #4 log order C-303: charged $11
+      410  #4 http.out 200 POST /order
+  -   470  run.end exit 0
+  +   463  #3 ▸ Timeout paymentConfirmed from…
+  +   465  #3 error.uncaught Cannot read prop…
+  +   467  run.end exit 1

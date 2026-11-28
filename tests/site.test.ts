@@ -1,10 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { heroExcerpt, heroFindings, victims } from '../src/lib/site';
+import { heroExcerpt, heroFindings, sharedPromise, victims } from '../src/lib/site';
 import { existsSync, readFileSync } from 'node:fs';
 import { WIDTHS } from '../src/lib/investigation';
 import { json, manifest, read, runs } from './capture';
 
 const text = (segs: { text: string }[]) => segs.map((s) => s.text).join('');
+
+describe('causal reconstruction diagram (docs)', () => {
+  const sp = sharedPromise(), why = json('findings/why-shared.json');
+  const ev = (seq: number) => runs.shared.events.find((e: any) => e.seq === seq);
+  it('the continuation belongs to the request that awaited, not the one that created the promise', () => {
+    expect(sp.own.id).toBe(why.request);
+    expect(sp.creator.id).not.toBe(sp.own.id);
+    expect(ev(sp.seq).request).toBe(sp.own.id); // the log event's derived request in the export
+  });
+  it('the settlement is a recorded async.resolve inside the other request’s timer', () => {
+    expect(ev(sp.settledSeq).kind).toBe('async.resolve');
+    expect(sp.settler.id).toBe(sp.creator.id);
+    expect(sp.settledIn).toMatch(/^Timeout /);
+  });
+  it('the dependency is Rewind’s own inferred finding, and nothing says resolved or rejected', () => {
+    expect(why.findings.find((f: any) => f.text === sp.inference).level).toBe('inferred');
+    for (const f of why.findings) expect(f.text).not.toMatch(/\b(resolved|rejected|fulfilled)\b/);
+  });
+  it('the fixture is Rewind’s own file at the captured sha', () => {
+    expect(json('source/repo-files.json')).toContain('tests/fixtures/shared_inflight.js');
+    expect(read('source/shared_inflight.js')).toContain('let cache = null;');
+  });
+});
 
 describe('hero (M4)', () => {
   it.each(WIDTHS)('the %i-column excerpt is verbatim capture lines, in order', (w) => {
