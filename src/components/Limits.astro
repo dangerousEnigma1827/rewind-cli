@@ -1,6 +1,6 @@
 ---
 // §4.1 #6: what Rewind captures and what it doesn't, shown in full, in a neutral tone.
-import { captures, notCaptured, untested, overhead } from '../lib/depth';
+import { captures, notCaptured, untested, overhead, endOverhead } from '../lib/depth';
 import { blob, short } from '../lib/site';
 ---
 <div class="cols">
@@ -21,6 +21,8 @@ import { blob, short } from '../lib/site';
   <div>
     <h3>Overhead</h3>
     <p>{overhead.text}</p>
+    <p>{endOverhead.text}</p>
+    <p class="prov">Measured on one synthetic workload on one machine: <a href={blob('spikes/RESULTS.md')}>E6</a> and <a href={blob('spikes/causal/RESULTS.md')}>S5</a>. Not a general overhead figure.</p>
   </div>
 </div>
 <p class="prov">From Rewind’s <a href={blob('README.md')}>README</a> and <a href={blob('docs/handover/FEATURES_AND_LIMITATIONS.md')}>FEATURES_AND_LIMITATIONS.md</a> at rewind@{short}; each line is mapped to its source in docs/claims.md</p>
@@ -31,5 +33,6 @@ import { blob, short } from '../lib/site';
   h3 { margin: 0 0 0.5rem; font-size: 1.0625rem; }
   ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; }
   p { margin: 0; max-width: 62ch; }
+  p + p { margin-top: 0.5rem; }
   .prov { font: 400 0.75rem/1.4 var(--font-mono); color: var(--ink-mute); }
 </style>

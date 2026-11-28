@@ -383,7 +383,7 @@ function Inspector({ run, selected, act, notice }: { run: RunModel; selected: nu
       ) : <p class="band-none-p">Writes not recorded: run without --watch.</p>}
       <figcaption class="prov">
         run <span translate="no">{run.id} ({run.label})</span> · ● events and times · ◆ request membership
-        {run.holders.length > 0 && <> · ◆ holders (site, from ● writes) · ┆ log/crash time; reads are not recorded</>}
+        {run.holders.length > 0 && <> · ◆ holders (site, from ● writes) · ┆ log/crash time · ◌ ● recorded read</>}
       </figcaption>
     </figure>
   );
@@ -446,7 +446,7 @@ function Swimlanes({ run, lanes, focus, act, request }: { run: RunModel; lanes: 
               ))}
               {run.ticks.map((t) => (
                 <button type="button" class={`used ${t.kind}${mark(t.seq)}`} key={t.seq} style={{ left: `${x(t.ms)}%` }}
-                  aria-label={`${describeEvent(run.events[t.seq])}. Used here: ${t.kind} time; reads are not recorded`}
+                  aria-label={`${describeEvent(run.events[t.seq])}. Used here: ${t.kind} time`}
                   data-ref={key(ref(t.seq))} {...hoverProps(t.seq)} />
               ))}
             </div>
@@ -464,7 +464,7 @@ function Swimlanes({ run, lanes, focus, act, request }: { run: RunModel; lanes: 
       </div>
       <figcaption class="prov">
         run <span translate="no">{run.id} ({run.label})</span> · ● events and times · ◆ lane membership
-        {run.holders.length > 0 && <> · ◆ cart holders (site, from ● writes) · ┆ log/crash time; reads are not recorded</>}
+        {run.holders.length > 0 && <> · ◆ cart holders (site, from ● writes) · ┆ log/crash time · ◌ ● recorded read</>}
       </figcaption>
     </figure>
   );
@@ -495,6 +495,7 @@ function EventDetail({ event, run, pinned, side }: { event: EventInfo | null; ru
         {event.loc && <><dt>● location</dt><dd class="mono" translate="no">{event.loc}</dd></>}
         {event.before !== undefined && <><dt>● before</dt><dd class="mono val" translate="no">{event.before}</dd></>}
         {event.after !== undefined && <><dt>● after</dt><dd class="mono val" translate="no">{event.after}</dd></>}
+        {event.value !== undefined && <><dt>● value read</dt><dd class="mono val" translate="no">{event.value}</dd></>}
       </dl>
       {run && <p class="prov">run <span translate="no">{run.id} ({run.label})</span> · ● recorded · ◆ derived</p>}
     </aside>

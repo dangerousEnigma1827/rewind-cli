@@ -12,7 +12,7 @@ import { REPO } from '../lib/site';
   </div>
   <div>
     <h3>Run the tour</h3>
-    <ol class="cmds">{tour.map((c) => <li><CommandLine command={c} /></li>)}</ol>
+    <ol class="cmds">{tour.map((c) => <li><CommandLine command={c.cmd} /><p class="note">{c.note}</p></li>)}</ol>
   </div>
 </div>
 

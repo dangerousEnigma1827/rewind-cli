@@ -13,7 +13,7 @@ const lines = Object.fromEntries(WIDTHS.map((w) => [w, heroExcerpt(w)]));
   <div class="intro">
     <Wordmark />
     <h1 id="top-title" class="display">Record a Node.js run once. Then ask <em>why</em>.</h1>
-    <p class="sub">{render.TAGLINE} A stack trace says where an error surfaced. Rewind says which request caused it, who scheduled the failing work, and who changed the state it read, without changing your code.</p>
+    <p class="sub">{render.TAGLINE} A stack trace says where an error surfaced. Rewind says which request caused it, who scheduled the failing work, what it waited on, and who changed the state it read, without changing your code.</p>
     <div class="actions">
       <a class="btn primary" href="/investigation/">Open the investigation</a>
       <a class="btn secondary" href="/docs/">Read the documentation</a>

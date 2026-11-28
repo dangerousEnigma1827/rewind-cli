@@ -13,6 +13,7 @@ const x = (ms: number) => ((ms - (p.start - pad)) / (p.end - p.start + 2 * pad))
     <p class="lede">Three customers place orders at nearly the same time. While it processes them, the app keeps the order data in one shared place, so one customer’s request can overwrite another’s.</p>
     <ul class="key">
       <li><span class="g w" aria-hidden="true">✎</span> writes the shared order data</li>
+      <li><span class="g" aria-hidden="true">◌</span> reads it</li>
       <li><span class="g e" aria-hidden="true">✖</span> the request fails</li>
       <li><span class="g" aria-hidden="true">»</span> logs the amount charged</li>
       <li><span class="g" aria-hidden="true">A B C</span> whose order data is in the shared state</li>
@@ -20,7 +21,7 @@ const x = (ms: number) => ((ms - (p.start - pad)) / (p.end - p.start + 2 * pad))
     <a class="btn" href="/investigation/">Explore the investigation</a>
   </div>
   <figure class="viz"
-    aria-label={`Order processing for three customers on a time axis. ${p.overwrite.by}’s request wrote the shared order data at ${fmtMs(p.overwrite.ms)} ms; ${p.crash.lane}’s request failed afterwards.`}>
+    aria-label={`Order processing for three customers on a time axis. ${p.overwrite.by}’s request wrote the shared order data at ${fmtMs(p.overwrite.ms)} ms; ${p.read.by}’s request read it at ${fmtMs(p.read.ms)} ms; ${p.crash.lane}’s request failed afterwards.`}>
     <div class="lanes" aria-hidden="true">
       <p class="group">Order processing</p>
       {p.lanes.map((l) => (
@@ -28,8 +29,8 @@ const x = (ms: number) => ((ms - (p.start - pad)) / (p.end - p.start + 2 * pad))
           <span class="label">{l.label}</span>
           <div class="track">
             <span class="span" style={{ left: `${x(l.inMs)}%`, width: `${x(l.endMs) - x(l.inMs)}%` }} />
-            {l.markers.filter((m) => m.kind === 'mutation' || m.kind === 'log' || m.kind.startsWith('error.')).map((m) => (
-              <span class={`mk ${m.kind === 'mutation' ? 'w' : m.kind === 'log' ? 'l' : 'e'}${m.seq === p.overwrite.seq ? ' hl' : ''}`} style={{ left: `${x(m.ms)}%` }}>{m.glyph}</span>
+            {l.markers.filter((m) => m.kind === 'mutation' || m.kind === 'log' || m.kind.startsWith('error.') || m.seq === p.read.seq).map((m) => (
+              <span class={`mk ${m.kind === 'mutation' ? 'w' : m.kind === 'log' ? 'l' : m.kind === 'read' ? 'rd' : 'e'}${m.seq === p.overwrite.seq || m.seq === p.read.seq ? ' hl' : ''}`} style={{ left: `${x(m.ms)}%` }}>{m.glyph}</span>
             ))}
           </div>
         </div>
@@ -44,8 +45,8 @@ const x = (ms: number) => ((ms - (p.start - pad)) / (p.end - p.start + 2 * pad))
       </div>
     </div>
     <figcaption>
-      <p class="callout"><span class="g w" aria-hidden="true">✎</span> {p.overwrite.by}’s request overwrote the shared order data, then <span class="g e" aria-hidden="true">✖</span> {p.crash.lane}’s request failed.</p>
-      <p class="note">Rewind recorded the writes and the failure. Reads are not recorded, so the link between them is its inference:</p>
+      <p class="callout"><span class="g w" aria-hidden="true">✎</span> {p.overwrite.by}’s request overwrote the shared order data. <span class="g" aria-hidden="true">◌</span> {p.read.by}’s request then read it, at <span translate="no">{p.read.loc.split(':').slice(0, 2).join(':').replace('demo/', '')}</span>, and <span class="g e" aria-hidden="true">✖</span> failed.</p>
+      <p class="note"><span aria-hidden="true">●</span> Rewind recorded the write, the read and the failure.{p.read.readOther && <> <span aria-hidden="true">◆</span> From them it derives that {p.read.by} read {p.overwrite.by}’s order data.</>} That this overwrite caused the failure stays its inference:</p>
       <p class="inf"><span aria-hidden="true">?</span> “{p.inference.split('. ')[0]}.”</p>
     </figcaption>
   </figure>
@@ -72,7 +73,7 @@ const x = (ms: number) => ((ms - (p.start - pad)) / (p.end - p.start + 2 * pad))
   .r2 { --lane: var(--mark-r2); } .r3 { --lane: var(--mark-r3); } .r4 { --lane: var(--mark-r4); }
   .span { position: absolute; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--lane); }
   .mk { position: absolute; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-1); font: 700 14px/1 var(--font-mono); color: var(--text); }
-  .mk.w { color: var(--mark-write); } .mk.e { color: var(--mark-err); }
+  .mk.w { color: var(--mark-write); } .mk.e { color: var(--mark-err); } .mk.rd { color: var(--text-2); transform: translate(-50%, -125%); } /* above the lane: a read and its crash can be 0.1 ms apart */
   .mk.hl { box-shadow: 0 0 0 2px var(--accent-fill); }
   .band .track { border: 0; }
   .seg { position: absolute; top: 6px; height: 28px; padding: 0 6px; white-space: nowrap; text-align: center; border-radius: 4px; font: 500 12px/28px var(--font-mono); color: var(--text); background: color-mix(in oklab, var(--wl) 24%, var(--surface-1)); box-shadow: inset 0 -3px 0 var(--wl), 2px 0 0 var(--surface-1); }

@@ -23,9 +23,10 @@ export function findHotspots(lines: string[], { diff = false } = {}): Hotspot[] 
     const d = diff ? DIFF.exec(text) : null;
     if (row) out.push(at(line, row[1], text.indexOf(row[1]), 0, 'row'));
     if (d) out.push(at(line, d[2], text.indexOf(d[2], 3), d[1] === '+' ? 1 : 0, 'diff'));
+    const title = text.startsWith('  ◂◂'); // "◂◂ why  run … · event seq 102" ends in a seq, but is not an evidence column
     for (const m of text.matchAll(REF)) {
       const run = m[1] === 'B' ? 1 : 0;
-      const where = text.slice(m.index! + m[0].length).trim() === '' ? 'evidence' : 'text';
+      const where = !title && text.slice(m.index! + m[0].length).trim() === '' ? 'evidence' : 'text';
       let from = m.index! + m[0].length - m[2].length;
       for (const n of m[2].split(', ')) {
         const start = text.indexOf(n, from);

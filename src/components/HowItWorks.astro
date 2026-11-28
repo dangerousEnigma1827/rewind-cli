@@ -1,14 +1,16 @@
 ---
-// §4.1 #4: the pipeline, request attribution (causal chain + keep-alive), mutation tracking, and the tree.
+// §4.1 #4: the pipeline, request attribution (causal chain + keep-alive), watched writes and reads, the tree, and
+// causal reconstruction (created by vs waited on) on Rewind's own shared-promise fixture.
 import whyBad from '../data/capture/findings/why-bad.json';
 import manifest from '../data/capture/manifest.json';
 import repoFiles from '../data/capture/source/repo-files.json';
 import checkout from '../data/capture/source/checkout.js?raw';
 import instrumented from '../data/capture/source/checkout.instrumented.js?raw';
+import sharedInflight from '../data/capture/source/shared_inflight.js?raw';
 import Terminal from './Terminal.astro';
 import { pipeline, pipelineSource, keepAlive } from '../lib/depth';
 import { runModel } from '../lib/investigation';
-import { blob, captures, short } from '../lib/site';
+import { blob, captures, sharedPromise, short } from '../lib/site';
 
 const bad = runModel('bad');
 const err = bad.events[whyBad.target];
@@ -19,6 +21,13 @@ const chain = whyBad.chain.map((h) => ({
 }));
 const nodes = [{ title: `✖ ${err.text.split(':')[0]}`, sub: err.loc!, crash: true }, ...chain.map((c) => ({ ...c, crash: false }))];
 const line12 = [checkout.split('\n')[11], instrumented.split('\n')[11]];
+const line23 = [checkout.split('\n')[22], instrumented.split('\n')[22]].map((l) => l.trim());
+// ● the crashing request's read and ● the last write before it, as `why bad` cites them
+const cited = (re: RegExp) => bad.events[whyBad.findings.find((f) => f.level === 'observed' && re.test(f.text))!.evidence[0]];
+const readEv = cited(/ read `currentCart` at /), writeEv = cited(/^last write to /);
+const sp = sharedPromise();
+const sharedCmd = manifest.views['why-shared'].command;
+const sharedSrc = sharedInflight.split('\n').slice(2, 12).join('\n');
 const has = new Set(repoFiles);
 const W = 340, H = 64, GAP = 30;
 ---
@@ -55,7 +64,8 @@ const W = 340, H = 64, GAP = 30;
   </figure>
   <div class="explain">
     <h3>Which request an error belongs to</h3>
-    <p>Every recorded event carries the async id it ran in. Rewind walks that id’s trigger links upward until it reaches a request’s anchor, the way the chain on the left climbs from the crash, through the payment timer and the file read, to the request that started it. A stack trace stops at the timer.</p>
+    <p>Every recorded event carries the async id it ran in, and every async resource records the execution that created it: the code that called <code>setTimeout</code>, <code>then</code> or <code>await</code>. Rewind follows those creation links upward until it reaches a request’s anchor, the way the chain on the left climbs from the crash, through the payment timer and the file read, to the request that scheduled it. A stack trace stops at the timer.</p>
+    <p>It follows creation, not Node’s trigger links. For an <code>await</code>, the trigger is the awaited promise, which may belong to someone else: when two requests share one promise, a trigger walk hands the second request’s work to the first. What decides the request is whose code scheduled the callback (<a href="#causal">below</a>).</p>
     <p>Each request gets its own anchor because Node’s <code>HTTPINCOMINGMESSAGE</code> is per connection: under keep-alive, several requests share one. Without a per-request anchor they would be attributed to each other. That bug was found and fixed while building the demo (B12 below). Which requests happen to share a connection varies from run to run.</p>
     <p class="prov">● “{keepAlive.quote}” — docs/ARCHITECTURE.md</p>
   </div>
@@ -63,16 +73,54 @@ const W = 340, H = 64, GAP = 30;
 
 <div class="split">
   <figure class="instr">
-    <h3>How <code>--watch</code> sees a write</h3>
-    <p>At load time, each syntactic write to a watched top-level variable is wrapped. Line 12 of checkout.js, before and after the real <code>instrument()</code> call:</p>
-    <pre translate="no"><span class="lbl">source</span>{'\n'}{line12[0]}</pre>
+    <h3>How <code>--watch</code> sees a write and a read</h3>
+    <p>At load time, each syntactic write to a watched top-level variable, and each expression that reads it, is wrapped. Before and after the real <code>instrument()</code> call:</p>
+    <pre translate="no"><span class="lbl">checkout.js:12 · the write</span>{'\n'}{line12[0]}</pre>
     <pre translate="no"><span class="lbl">as loaded with --watch currentCart</span>{'\n'}{line12[1]}</pre>
-    <figcaption class="prov">● output of recorder/instrument.js at rewind@{short} · the line number is unchanged, so stack traces are too · reads are not wrapped: Rewind never records them</figcaption>
+    <pre translate="no"><span class="lbl">checkout.js:23 · the read</span>{'\n'}{line23[0]}</pre>
+    <pre translate="no"><span class="lbl">as loaded with --watch currentCart</span>{'\n'}{line23[1]}</pre>
+    <p>So in the concurrent run, Rewind has both ends: request #{readEv.request}’s read at line 23 and, before it, request #{writeEv.request}’s write at line 12 (seq {writeEv.seq}, then {readEv.seq}). Only <code>currentCart</code> is wrapped; <code>order</code>, <code>total</code> and every other variable are not recorded.</p>
+    <figcaption class="prov">● output of recorder/instrument.js at rewind@{short} · line numbers are unchanged, so stack traces are too · seqs from run {manifest.runs.bad.id}, as rewind why bad cites them</figcaption>
   </figure>
   <div class="tree">
     <h3>Who scheduled whom</h3>
     <Terminal command={manifest.views['tree-bad-r3'].command} ansi={captures('tree-bad-r3')} />
   </div>
+</div>
+
+<div class="causal" id="causal">
+  <h3>Created by, and waited on: two links per callback</h3>
+  <div class="split">
+    <div class="explain">
+      <p>A callback that resumes after <code>await</code> has two different relationships, and Rewind keeps them apart:</p>
+      <ul>
+        <li><b>Created by</b>: the execution that scheduled it, the code that ran the <code>await</code>. This decides which request it belongs to.</li>
+        <li><b>Waited on</b>: the promise it continued, and the callback that settled that promise. This says what it was waiting for, and whose work released it.</li>
+      </ul>
+      <p>They differ when requests share in-flight work, such as a cached or single-flight fetch. Here request #{sp.own.id} awaits a promise request #{sp.creator.id} started. Its log belongs to #{sp.own.id}, whose code awaited, and Rewind also reports that #{sp.own.id} waited on #{sp.settler.id}’s work. Earlier versions followed trigger links alone, which put #{sp.own.id}’s logs and errors into #{sp.creator.id} (bug B18, below).</p>
+      <p>A settlement records no outcome: <code>async_hooks</code> reports the same event for a fulfilled and a rejected promise, so Rewind says “settled”. What it cannot link is never claimed, such as a listener one request registers and another request’s code calls synchronously.</p>
+      <pre class="src" translate="no"><span class="lbl">tests/fixtures/shared_inflight.js (Rewind’s own fixture), lines 3–12</span>{'\n'}{sharedSrc}</pre>
+    </div>
+    <figure class="links" aria-label={`Two links of request #${sp.own.id}'s await continuation: created by request #${sp.own.id}; waited on the promise created at ${sp.promiseAt}, settled at seq ${sp.settledSeq} by ${sp.settledIn} in request #${sp.settler.id}`}>
+      <div class="ln root"><b>#{sp.own.id} {sp.own.name}’s await continuation</b><span translate="no">{sp.awaitAt}</span></div>
+      <div class="lcols">
+        <div class="lcol">
+          <p class="edge"><span class="lv d" aria-hidden="true">◆</span> created by · decides the request</p>
+          <div class={`ln req r${sp.own.id}`}><b>request #{sp.own.id} {sp.own.name}</b><span>its handler ran the await</span></div>
+        </div>
+        <div class="lcol">
+          <p class="edge"><span class="lv d" aria-hidden="true">◆</span> waited on · resumed {sp.waitedMs} ms later</p>
+          <div class="ln"><b>promise from #{sp.creator.id}’s code</b><span translate="no">{sp.promiseAt}</span></div>
+          <p class="edge"><span class="lv o" aria-hidden="true">●</span> settled by · seq {sp.settledSeq}</p>
+          <div class={`ln req r${sp.settler.id}`}><b>{sp.settledIn}</b><span>request #{sp.settler.id} {sp.settler.name}</span></div>
+        </div>
+      </div>
+      <p class="inf"><span aria-hidden="true">?</span> {sp.inference}</p>
+      <figcaption class="prov">● observed · ◆ derived · ? inferred, as Rewind graded them in {sharedCmd} · ◇ drawn by us from findings/why-shared.json</figcaption>
+    </figure>
+  </div>
+  <Terminal command={sharedCmd} ansi={captures('why-shared')} />
+  <p class="prov">● real output, rewind@{short}, run {manifest.runs.shared.id}. The Phantom Discount demo shares no promise between requests, so this is Rewind’s own test fixture, recorded with rewind record -- node fixtures/shared_inflight.js.</p>
 </div>
 
 <style>
@@ -103,4 +151,25 @@ const W = 340, H = 64, GAP = 30;
   .instr pre { margin: 0 0 0.75rem; padding: 0.75rem; background: var(--term-bg); border-radius: 6px; overflow-x: auto; font: 400 12px/1.5 var(--font-mono); white-space: pre; }
   .instr .lbl { color: var(--ink-mute); }
   .instr p { margin: 0 0 0.75rem; }
+
+  .causal { margin-bottom: 3rem; }
+  .split > * { min-width: 0; } /* a wide <pre> scrolls inside its column instead of widening the page */
+  .causal ul { margin: 0 0 0.75rem; padding-left: 1.25rem; display: grid; gap: 0.4rem; max-width: 62ch; }
+  .causal pre.src { margin: 0.75rem 0 0; padding: 0.75rem; background: var(--term-bg); border-radius: 6px; overflow-x: auto; font: 400 12px/1.5 var(--font-mono); white-space: pre; }
+  .causal .lbl { color: var(--ink-mute); }
+  .links { display: grid; gap: 0.5rem; }
+  .ln { display: grid; gap: 0.15rem; padding: 0.6rem 0.75rem; background: var(--surface-1); border: 1px solid var(--line); border-radius: 6px; font: 400 12px/1.4 var(--font-mono); min-width: 0; overflow-wrap: anywhere; }
+  .ln b { font-size: 13px; color: var(--text); }
+  .ln span { color: var(--ink-mute); }
+  .ln.root { border-color: var(--mark-uv); }
+  .ln.req { border-width: 1.5px; }
+  .ln.r1 { border-color: var(--mark-r1); } .ln.r2 { border-color: var(--mark-r2); }
+  .ln.r3 { border-color: var(--mark-r3); } .ln.r4 { border-color: var(--mark-r4); }
+  .lcols { display: grid; gap: 0.5rem 1rem; }
+  @media (min-width: 560px) { .lcols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .lcol { display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
+  /* an edge is a short ultraviolet rule into its label, read top to bottom */
+  .edge { margin: 0; padding-left: 0.75rem; border-left: 2px solid var(--mark-uv); font: 400 12px/1.4 var(--font-mono); color: var(--text-2); }
+  .lv.d { color: var(--ink-write); } .lv.o { color: var(--ink-ok); }
+  .links .inf { margin: 0.25rem 0 0; font: italic 400 13px/1.5 var(--font-mono); color: var(--text-3); }
 </style>
